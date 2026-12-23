@@ -22,7 +22,7 @@ function status(){return saveError?"Speicherfehler":offlineReady?"Offline bereit
 function newsBell(){
   const unread=E.unreadCount(state),items=state.inbox.items.filter(x=>inboxFilter==="all"||inboxFilter==="unread"&&!x.read||x.category===inboxFilter);
   const badge=unread?`<span class="inbox-badge">${unread>99?"99+":unread}</span>`:"";
-  return `<div class="inbox-shell"><button class="inbox-bell" data-inbox-action="toggle" aria-expanded="${inboxOpen}" aria-label="Nachrichten, ${unread} ungelesen"><span aria-hidden="true">🔔</span>${badge}</button>
+  return `<div class="inbox-shell"><button class="inbox-bell" data-inbox-action="toggle" aria-expanded="${inboxOpen}" aria-label="Nachrichten, ${unread} ungelesen">${glyph90("M4 17H20L18 14V10Q18 4 12 4T6 10V14ZM10 20Q12 23 14 20M12 2V4")}${badge}</button>
     ${inboxOpen?`<section class="inbox-popover" id="inbox-panel" aria-label="Nachrichten"><div class="inbox-head"><div><h2>Nachrichten</h2><small>${unread} ungelesen</small></div><div class="actions"><button class="text-btn" data-inbox-action="readall" ${unread?"":"disabled"}>Alle gelesen</button><button class="secondary inbox-close" data-inbox-action="close" aria-label="Nachrichten schließen">×</button></div></div>
     <div class="inbox-filter"><label for="inbox-filter">Anzeigen</label><select id="inbox-filter">${selectOpts({all:"Alle Nachrichten",unread:"Nur ungelesen",...E.INBOX_CATEGORIES},inboxFilter)}</select></div>
     <div class="inbox-list">${items.length?items.map(x=>`<button data-inbox-id="${x.id}" class="inbox-message ${x.read?"read":"unread"}"><span class="inbox-meta"><span class="inbox-category ${x.category}">${esc(E.INBOX_CATEGORIES[x.category])}</span><small>S${x.season} · ST ${x.round}</small>${x.read?"":'<i aria-label="Ungelesen"></i>'}</span><strong>${esc(x.title)}</strong><span class="inbox-body">${esc(x.body)}</span><small class="inbox-link">${state.live||state.pendingCup?"Als gelesen markieren":"Ansehen →"}</small></button>`).join(""):'<p class="inbox-empty">Keine Nachrichten in dieser Ansicht.</p>'}</div></section>`:""}</div>`;
@@ -66,8 +66,8 @@ function dashboard(){
   return title("Managerzentrale",esc(c.name)+" · "+(g?"Spieltag "+(state.round+1)+" von 34":"Saison abgeschlossen")+" · "+E.difficultyOf(state).name)+
   `<div class="hub">
     <section class="panel game-focus"><div class="panel-head"><h2>${g?(g.home===c.id?"Heimspiel":"Auswärtsspiel"):"Saisonbilanz"}</h2><button class="text-btn" data-page="fixtures">Spielplan →</button></div>
-    ${g?matchup(g):`<div class="finish"><strong>Platz ${rank()} · ${3*c.w+c.d} Punkte</strong><p>Meister der ${E.leagueName(c.division)} · ${esc(rows[0].name)}</p></div>`}
-    ${odds?`<div class="chance"><span>Siegchance in der Liga</span><strong>${pct(odds.chance)}</strong></div><div class="meter"><i style="width:${100*odds.chance}%"></i></div><p class="${prep.limited?"prep-warn":""}">${prep.limited?"Ohne Vorbereitung höchstens 30 %. Ohne Begrenzung wären es aktuell "+pct(odds.normal)+".":"Deine Vorbereitung hebt die 30-%-Grenze auf."}</p>${state.difficulty!=="classic"?`<small class="footnote">Erwartete gegnerische Ausrichtung: ${odds.opponentTactic}. Fitness und Moral beeinflussen die Prognose.</small>`:""}`:g?"<p>Für die Prognose fehlt eine gültige Startelf.</p>":""}
+    ${g?matchup(g).replace('>–</div>','>VS</div>'):`<div class="finish"><strong>Platz ${rank()} · ${3*c.w+c.d} Punkte</strong><p>Meister der ${E.leagueName(c.division)} · ${esc(rows[0].name)}</p></div>`}
+    ${odds?`<div class="chance"><span>Siegchance in der Liga</span><strong>${pct(odds.chance)}</strong></div><div class="meter"><i style="width:${100*odds.chance}%"></i></div><p class="${prep.limited?"prep-warn":""}">${prep.limited?"Ohne Vorbereitung höchstens 30 %. Regulär "+pct(odds.normal)+".":"Deine Vorbereitung hebt die 30-%-Grenze auf."}</p>${state.difficulty!=="classic"?`<small class="footnote">Gegner voraussichtlich ${odds.opponentTactic.toLowerCase()}.</small>`:""}`:g?"<p>Für die Prognose fehlt eine gültige Startelf.</p>":""}
     ${g&&!odds?'<button class="primary" data-page="tactics">Startelf vervollständigen →</button>':mainAction()}${g&&odds?`<button class="secondary live-open" data-live="start" ${prep.limited?"disabled":""}>${prep.limited?"Live-Spiel · erst vorbereiten":"Live-Spiel starten →"}</button>`:""}</section>
     <section class="panel prep-box"><div class="panel-head"><h2>${g?"Spielvorbereitung":"Saisonabschluss"}</h2><span>${g?Number(prep.checked)+Number(prep.trained)+" von 2 erledigt":E.leagueName(c.division)}</span></div>
     ${g?task(prep.checked,"Aufstellung",state.formation+" · "+state.lineup.length+"/11 Spieler","tactics",odds&&!prep.checked?'<button class="secondary" data-action="check-xi">Bestätigen</button>':'<button class="secondary" data-page="tactics">Bearbeiten</button>')+
@@ -190,7 +190,7 @@ function squad(){
   const c=club(), players=[...c.squad].sort((a,b)=>sortKey==="pos"?E.POSITIONS.indexOf(a.pos)-E.POSITIONS.indexOf(b.pos)||b.rating-a.rating:sortKey==="name"?a.name.localeCompare(b.name):sortKey==="age"?a.age-b.age:b[sortKey]-a[sortKey]);
   const options=[["pos","Position"],["rating","Stärke"],["fitness","Fitness"],["morale","Moral"],["age","Alter"],["goals","Tore"],["name","Name"]];
   return title("Mannschaft",`${c.squad.length} Spieler · ${state.lineup.length} in der Startelf`,`<button class="secondary" data-page="tactics">Aufstellung ansehen →</button>`)+
-  coachingPanel()+hierarchy85()+`<section class="panel"><div class="panel-head"><h2>Spielerkader</h2><label class="inline-label">Sortieren nach <select id="sort">${options.map(([id,n])=>`<option value="${id}" ${sortKey===id?"selected":""}>${n}</option>`).join("")}</select></label></div>
+  `<details class="fold90" ontoggle="roomOpen90=this.open" ${roomOpen90?"open":""}><summary>Moral, Ansprache & Kapitän</summary>${coachingPanel()+hierarchy85()}</details><section class="panel"><div class="panel-head"><h2>Spielerkader</h2><label class="inline-label">Sortieren nach <select id="sort">${options.map(([id,n])=>`<option value="${id}" ${sortKey===id?"selected":""}>${n}</option>`).join("")}</select></label></div>
   <div class="table-wrap"><table class="squad-table"><thead><tr><th>Spieler</th><th>Pos.</th><th>Alter</th><th>STÄ</th><th>Fitness</th><th>Moral</th><th>Status</th><th>Karten</th><th>Sp.</th><th>Tore</th><th>Marktwert</th><th>Vertrag bis</th><th>Elf</th></tr></thead><tbody>${players.map(p=>`<tr><td class="player-name">${playerLink(p)}</td><td><span class="position-tag ${p.pos}" title="${esc(E.ROLE_DEFS[E.primaryRole(p)].name)}">${E.primaryRole(p)}</span></td><td>${p.age}</td><td><b>${p.rating}</b></td><td><div class="fitness"><div class="meter"><i style="width:${p.fitness}%"></i></div><span>${p.fitness}</span></div></td><td>${p.morale}</td><td>${healthTag(p)}</td><td>${cardsInfo(p)}</td><td>${p.apps}</td><td>${p.goals}</td><td>${money(E.value(p))}</td><td>${p.emergency?"Aushilfe":"Saison "+p.until}</td><td>${state.lineup.includes(p.id)?"<span class='check'>✓</span>":"–"}</td></tr>`).join("")}</tbody></table></div></section>
   <section class="panel training"><div><h2>Training</h2><p>Team- und Individualtraining, Intensität und Trainingslager.</p></div><div class="actions"><button class="primary" data-page="training">Trainingspläne</button><button class="secondary" data-train="regeneration" ${state.trained||state.round===34?"disabled":""}>Regeneration</button><button class="secondary" data-train="technik" ${state.trained||state.round===34?"disabled":""}>Techniktraining</button></div></section>`;
 }
@@ -295,11 +295,11 @@ function office(){const c=club();return title("Verein","Verwalte deinen Spielsta
   `<div class="dash-grid"><section class="panel"><div class="panel-head"><h2>Finanzen</h2></div><span class="small-muted">Verfügbares Budget</span><div class="big-number">${money(c.budget)}</div><p class="footnote">Gehälter pro Ligaspieltag: ${money(E.payroll(c))}. Personal und Vereinsbetrieb: ${money(E.clubCosts(state))} pro Ligaspieltag. Einnahmen und Ausgaben werden automatisch verbucht.</p></section>
   <section class="panel"><div class="panel-head"><h2>Spielstand</h2><span>${status()}</span></div><p>Deine Karriere wird nach jeder Änderung automatisch in diesem Browser gespeichert. Erstelle zusätzlich eine Sicherung, um sie später auf ein anderes Gerät zu übertragen.</p><div class="actions"><button class="secondary" data-action="export">Exportieren</button><button class="secondary" data-action="import">Importieren</button></div><hr><button class="danger" data-action="reset">Neue Karriere beginnen</button></section>
   <section class="panel"><h2>Spielschwierigkeit</h2>${gameDifficultyControls("game-difficulty",state.difficulty)}<p class="footnote">Die Einstellung gilt ab sofort und bleibt im Spielstand gespeichert. Keine Verträge, Gegenstände oder bisherigen Ergebnisse werden zurückgesetzt.</p></section>
-  <section class="panel"><h2>Offline-Modus</h2><p>${offlineReady?"Alle Spieldateien sind für den Offline-Modus gespeichert.":"Das Spiel läuft lokal, ohne Internet. Für die spätere App-Installation muss der Offline-Cache verfügbar sein."}</p><p class="footnote">Football Manager 2027 · Version 0.8.5</p></section></div>`;}
+  <section class="panel"><h2>Offline-Modus</h2><p>${connection90()}</p><p class="footnote">Football Manager 2027 · Version 0.9.0</p></section></div>`;}
 function brandMark(){return '<img class="fm-mark" src="icon-192.png" width="48" height="48" alt="">';}
 function launchScreen(){
   const career=state?`<div class="saved-career">${icon(club(),"big")}<div><small>Aktuelle Karriere</small><strong>${esc(club().name)}</strong><span>Saison ${state.season} · ${state.round}/34 Spieltage</span></div></div>`:"";
-  return `<div class="launch-screen"><header class="launch-top"><div class="launch-logo">${brandMark()}<span>FOOTBALL MANAGER <b>2027</b></span></div><span class="launch-version">Version 0.8.5</span></header>
+  return `<div class="launch-screen"><header class="launch-top"><div class="launch-logo">${brandMark()}<span>FOOTBALL MANAGER <b>2027</b></span></div><span class="launch-version">Version 0.9.0</span></header>
   ${showNotice()}
   <main class="launch-grid">
     <figure class="cover-frame"><img src="cover.webp" width="1024" height="1536" alt="Cover von Football Manager 2027 mit M. Schallo im Businessanzug"></figure>
@@ -312,7 +312,7 @@ function launchScreen(){
         ${state?'<button class="launch-secondary" data-action="export">Spielstand exportieren</button>':''}
         <button class="launch-secondary" data-action="import">Spielstand importieren</button><button class="launch-secondary" data-db="open">Datenbank-Editor</button>
       </div>
-      <p class="launch-local"><span class="online-dot"></span> Einzelspieler · Offline spielbar</p>
+      <p class="launch-local">${connection90()}</p>
     </div>
   </main></div>`;
 }
@@ -738,13 +738,14 @@ function render(){
   if(state.live){app.innerHTML=liveView();return;}
   if(state.pendingCup){app.innerHTML=pendingCupView();return;}
   const views={personnel:personnelPage,business,fans,dashboard,summer:summerPage,squad,tactics,training,league,cups,fixtures,market,scouting,office,profile,career:careerPage,private:privateLife};
-  app.innerHTML=`<div class="shell" ${M.pendingUnlock(manager())!==null||E.pendingTrophy(state)?"inert":""}><aside class="sidebar"><button class="brand brand-home" data-action="home" aria-label="Hauptmenü">${brandMark()}<div><strong>FM 2027</strong><small>Hauptmenü</small></div></button><div class="current-team">${icon(club(),"big")}<div><b>${esc(club().name)}</b><small>${E.leagueName(club().division)} · Saison ${state.season}</small></div></div><nav>${nav.map(([key,label,symbol])=>`<button class="${page===key?"active":""}" data-page="${key}"><span class="nav-icon">${symbol}</span><span>${label}</span></button>`).join("")}</nav><div class="sidebar-foot"><span class="online-dot"></span> ${status()}<small>Version 0.8.5</small></div></aside>
-  <main class="content"><div class="topbar"><span>${E.leagueName(club().division).toUpperCase()}</span><div class="topbar-right"><span>Saison ${state.season} · ${state.summer?(state.summer.phase==="review"?"Saisonabschluss":"Sommerpause "+state.summer.week+"/"+E.SUMMER_WEEKS):state.round+"/34"}</span>${newsBell()}</div></div>${showNotice()}${views[page]()}</main></div><input id="import-file" type="file" accept=".json,application/json" hidden>${unlockDialog()}${trophyDialog()}`;
+  app.innerHTML=`<div class="shell" data-view="${page}" ${M.pendingUnlock(manager())!==null||E.pendingTrophy(state)?"inert":""}><aside class="sidebar"><button class="brand brand-home" data-action="home" aria-label="Hauptmenü">${brandMark()}<div><strong>FM 2027</strong><small>Hauptmenü</small></div></button><div class="current-team">${icon(club(),"big")}<div><b>${esc(club().name)}</b><small>${E.leagueName(club().division)} · Saison ${state.season}</small></div></div><nav>${nav.map(([key,label,symbol])=>`<button class="${page===key?"active":""}" data-page="${key}"><span class="nav-icon">${symbol}</span><span>${label}</span></button>`).join("")}</nav><div class="sidebar-foot"><span class="online-dot"></span> ${status()}<small>Version 0.9.0</small></div></aside>
+  <main class="content"><div class="topbar"><button class="home90" data-action="home" aria-label="Hauptmenü">${icon(club())}<b>${esc(club().name)}</b></button><span>${E.leagueName(club().division).toUpperCase()}</span><div class="topbar-right"><span>Saison ${state.season} · ${state.summer?(state.summer.phase==="review"?"Saisonabschluss":"Sommerpause "+state.summer.week+"/"+E.SUMMER_WEEKS):state.round+"/34"}</span>${newsBell()}</div></div>${showNotice()}${views[page]()}</main>${mobile90()}</div><input id="import-file" type="file" accept=".json,application/json" hidden>${unlockDialog()}${trophyDialog()}`;
   if(M.pendingUnlock(manager())!==null)document.getElementById("unlock-confirm")?.focus?.();else if(E.pendingTrophy(state))document.getElementById("trophy-confirm")?.focus?.();
 }
 app.addEventListener("click",event=>{
   const b=event.target.closest("button");if(!b||b.disabled)return;
   const d=b.dataset;
+  if(d.menu){const dialog=document.getElementById("menu90");if(d.menu==="open")dialog.showModal();else dialog.close();return;}
   if(state&&!launch&&M.pendingUnlock(manager())!==null){
     if(d.privateAction==="unlock-explore"||d.privateAction==="unlock-dismiss"){
       M.revealNext(state);save();
@@ -909,6 +910,7 @@ function changeFormation(name){
 }
 let marketTab="Kaufen",position="Alle",term=3,affordable=false,marketDivision="Alle",marketLimit=60,marketSearch="";
 const marketDefaults=()=>({role:"Alle",sort:"rating-desc",minRating:0,minPotential:0,maxAge:99,maxFee:0,maxWage:0,minFitness:0,fitOnly:false,watchedOnly:false});
+let filtersOpen90=false,roomOpen90=false;
 let marketFilters=marketDefaults();
 function resetMarketFilters(){
   marketFilters=marketDefaults();position="Alle";term=3;affordable=false;marketDivision="Alle";marketLimit=60;marketSearch="";compareTarget=null;compareOwn=null;
@@ -992,7 +994,7 @@ function market(){
   `<section class="panel"><div class="market-tools">${tabs}</div>${marketTab==="Historie"?state.history.map(x=>`<div class="deal">${esc(x)}</div>`).join("")||"<p>Noch keine Transfers.</p>":`
   <p>${buy?(state.difficulty==="classic"?"Die Ablöse entspricht dem Marktwert.":"Ablöse und Gehaltsforderung hängen von Vertragsdauer, Kaderrolle und Talent ab. Spieler können einen Wechsel ablehnen.")+(state.round===34?" Der neue Vertrag beginnt in der kommenden Saison.":" Das laufende Spieljahr zählt als erste Saison."):"Verträge lassen sich in den letzten zwei Jahren verlängern. Bei Ablauf oder ab 37 Jahren rückt zur neuen Saison kostenlos ein Nachwuchsspieler nach."}</p>
   ${buy&&state.difficulty!=="classic"&&state.career.confidence<30?`<p class="prep-warn">Der Vorstand steht nicht hinter dir: Angebote über 35 % des verfügbaren Budgets werden derzeit abgelehnt.</p>`:""}
-  ${filters}<p class="market-results">${visible.length} von ${list.length} passenden Spielern</p>${rows||"<p>Keine passenden Spieler.</p>"}${buy&&visible.length<list.length?`<button class="secondary" data-action="more-market">Weitere Spieler anzeigen (${list.length-visible.length})</button>`:""}`}</section>`;
+  <details class="fold90" ontoggle="filtersOpen90=this.open" ${filtersOpen90?"open":""}><summary>Filter & Sortierung · ${list.length} Treffer</summary>${filters}</details><p class="market-results">${visible.length} von ${list.length} passenden Spielern</p>${rows||"<p>Keine passenden Spieler.</p>"}${buy&&visible.length<list.length?`<button class="secondary" data-action="more-market">Weitere Spieler anzeigen (${list.length-visible.length})</button>`:""}`}</section>`;
 }
 function marketChange(e){
   if(e.target.id==="compare-own"){compareOwn=e.target.value;render();document.getElementById("compare-own")?.focus?.();return;}
@@ -1130,7 +1132,48 @@ function pendingCupView(){
   return `<main class="cup-pending81"><div class="panel-head"><h2>Spieltag ${state.round+1} · Liga abgeschlossen</h2><div class="topbar-right"><span class="competition-indicator">POKAL</span>${newsBell()}</div></div>${showNotice()}<section class="panel"><h3>Ergebnis der Liga</h3>${matchup(last)}</section><section class="panel cup-accent"><h2>${esc(name)}</h2>${matchup(g)}<p>Deine Mannschaft wurde nach dem Ligaspiel auf einsatzbereite Spieler aktualisiert. Der Spieltag wird nach dem Pokal abgeschlossen.</p><div class="actions"><button class="primary cup-button" data-live="start" ${E.preparation(state).limited?"disabled":""}>Pokal-Live-Spiel starten →</button><button class="secondary" data-live="cup-quick">Pokal direkt simulieren</button></div></section>${planPanel()}</main>`;
 }
 
-render();
-if("serviceWorker" in navigator && location.protocol!=="file:"){
-  navigator.serviceWorker.register("./sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{offlineReady=true;render();}).catch(()=>{});
+function glyph90(path){
+  return `<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
 }
+function mobile90(){
+  const tabs=[
+    ["dashboard","Übersicht","M3 10 12 3 21 10V21H15V14H9V21H3Z"],
+    ["squad","Kader","M3 21V19Q3 14 9 14T15 19V21M13 7A4 4 0 1 1 5 7A4 4 0 1 1 13 7M16 4Q22 7 16 11M17 15Q21 15 21 21"],
+    ["tactics","Taktik","M3 3H21V21H3ZM3 12H21M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12M9 3V6H15V3M9 21V18H15V21"],
+    ["market","Transfers","M3 7H21L16 2M21 17H3L8 22"],
+    ["more","Mehr","M4 6H20M4 12H20M4 18H20"]
+  ];
+  const current=page==="profile"?"squad":tabs.some(t=>t[0]===page)?page:"more";
+  return `<div class="dock90" role="navigation" aria-label="Schnellzugriff">${tabs.map(([id,label,path])=>`<button ${id==="more"?'data-menu="open" aria-haspopup="dialog"':'data-page="'+id+'"'} ${current===id?'aria-current="page"':""}>${glyph90(path)}${label}</button>`).join("")}</div>
+  <dialog id="menu90" aria-label="Alle Bereiche"><div class="panel-head"><h2>Alle Bereiche</h2><button data-menu="close" aria-label="Schließen">✕</button></div><div class="areas90">${nav.map(([key,label])=>`<button data-page="${key}" class="${page===key?"selected90":""}">${label}</button>`).join("")}</div><button data-action="home">Hauptmenü & Spielstand</button></dialog>`;
+}
+function connection90(){
+  return `<span role="status" class="offline90">${offlineReady?"✓ Offline bereit":offlineText90}</span>`;
+}
+let offlineText90="Offline-Speicher wird geprüft …";
+function update90(message,ready=false){
+  offlineReady=ready;offlineText90=message;
+  document.querySelectorAll?.(".offline90").forEach(el=>el.textContent=message);
+}
+let checkSeq90=0;
+async function check90(){
+  const seq=++checkSeq90;
+  if(!navigator.serviceWorker||location.protocol==="file:")return update90("Lokaler Start · App-Installation über HTTPS");
+  try{
+    await navigator.serviceWorker.register("./sw.js");
+    const reg=await navigator.serviceWorker.ready;
+    const channel=new MessageChannel();
+    const result=await new Promise((resolve,reject)=>{
+      const timer=setTimeout(reject,8000);
+      channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data)};
+      reg.active.postMessage("check90",[channel.port2]);
+    });
+    if(seq!==checkSeq90)return;
+    if(result==="0.9.0")update90("✓ Offline bereit",true);
+    else update90("Offline-Speicher unvollständig · online neu öffnen");
+  }catch{if(seq===checkSeq90)update90("Offline-Start ungeprüft · online neu öffnen")}
+}
+
+render();
+navigator.serviceWorker?.addEventListener?.("controllerchange",check90);
+check90();
