@@ -1,0 +1,65 @@
+"""Optionaler Browser-Test. Benötigt das Python-Paket playwright und Chromium."""
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+URL="http://127.0.0.1:8765/"
+with sync_playwright() as p:
+    path=os.environ.get("CHROMIUM_PATH")
+    browser=p.chromium.launch(**({"executable_path":path} if path else {}))
+    context=browser.new_context(viewport={"width":1366,"height":900})
+    page=context.new_page()
+    errors=[]
+    page.on("pageerror",lambda e: errors.append(str(e)))
+    page.goto(URL)
+    page.evaluate("navigator.serviceWorker.ready")
+    assert page.get_by_alt_text("Cover von Football Manager 2027",exact=False).evaluate("(img) => img.complete && img.naturalWidth > 0")
+    page.screenshot(path=str(Path.cwd()/"start-desktop.png"),full_page=True)
+    page.get_by_role("button",name="Neue Karriere").click()
+    page.get_by_role("button",name="Karriere starten").click()
+    page.get_by_role("heading",name="Managerzentrale").wait_for()
+    assert page.evaluate("JSON.parse(localStorage.getItem('flutlicht-spielstand-v1')).round")==0
+    page.screenshot(path=str(Path.cwd()/"desktop-preview.png"),full_page=True)
+    page.get_by_role("button",name="Kader",exact=False).first.click()
+    page.locator(".player-link").first.click()
+    page.get_by_role("heading",name="Spielerprofil").wait_for()
+    page.locator("[id^='individual-']").select_option("regeneration")
+    page.get_by_role("button",name="Training",exact=False).first.click()
+    page.locator("#team-focus").select_option("regeneration")
+    page.locator("#team-intensity").select_option("light")
+    page.get_by_role("button",name="Training durchführen").click()
+    page.get_by_role("heading",name="Letzter Trainingsbericht").wait_for()
+    page.get_by_role("button",name="Scouting",exact=False).first.click()
+    page.get_by_role("heading",name="Scouting").wait_for()
+    page.locator(".scout-player .player-link").first.click()
+    page.get_by_text("Noch kein Scoutingbericht").wait_for()
+    page.once("dialog",lambda d:d.accept())
+    page.get_by_role("button",name="Scouting beauftragen").click()
+    page.get_by_role("button",name="Taktik",exact=False).first.click()
+    page.locator("#formation").select_option("4-3-3")
+    page.get_by_role("button",name="Offensiv").click()
+    page.get_by_role("button",name="Übersicht").click()
+    page.get_by_role("button",name="Spieltag simulieren").click()
+    page.get_by_role("heading",name="Spielplan").wait_for()
+    assert page.evaluate("JSON.parse(localStorage.getItem('flutlicht-spielstand-v1')).round")==1
+    context.set_offline(True)
+    page.reload()
+    page.get_by_role("button",name="Karriere fortsetzen").click()
+    page.get_by_role("heading",name="Managerzentrale").wait_for()
+    page.get_by_text("Offline bereit",exact=False).first.wait_for()
+    assert page.evaluate("JSON.parse(localStorage.getItem('flutlicht-spielstand-v1')).formation")=="4-3-3"
+    page.get_by_role("button",name="Spieltag simulieren").click()
+    assert page.evaluate("JSON.parse(localStorage.getItem('flutlicht-spielstand-v1')).round")==2
+    page.get_by_role("button",name="Scouting",exact=False).first.click()
+    page.get_by_role("button",name="Berichte",exact=True).click()
+    page.locator(".scout-player .player-link").first.click()
+    page.get_by_text("Scoutbericht · Saison",exact=False).wait_for()
+    assert not errors, errors
+    mobile=browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,device_scale_factor=1)
+    m=mobile.new_page();m.goto(URL);m.get_by_role("button",name="Neue Karriere").wait_for();m.screenshot(path=str(Path.cwd()/"start-mobile.png"),full_page=True);m.get_by_role("button",name="Neue Karriere").click();m.get_by_role("button",name="Karriere starten").click()
+    m.get_by_role("heading",name="Managerzentrale").wait_for()
+    assert m.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    m.screenshot(path=str(Path.cwd()/"mobile-preview.png"),full_page=True)
+    m.get_by_role("button",name="Taktik",exact=False).first.click()
+    assert m.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    print("Browser-Tests erfolgreich: Karriere, Taktik, Simulation, Offline-Neustart, Spielstand und mobile Ansicht.")
+    browser.close()

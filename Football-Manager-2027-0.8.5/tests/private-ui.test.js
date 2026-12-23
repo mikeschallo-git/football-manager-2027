@@ -1,0 +1,35 @@
+/* Gesamte echte Browser-Script-Reihenfolge in einem DOM-Test ohne Installation. */
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+const web=path.join(__dirname,"../web"),store=new Map(), listeners={},app={innerHTML:"",addEventListener(type,fn){listeners[type]=fn}};
+const sandbox={document:{getElementById:()=>app},localStorage:{getItem:key=>store.get(key),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},navigator:{},location:{protocol:"file:"},Intl,console,URL,Blob,confirm:()=>true,scrollTo(){}};
+sandbox.window=sandbox;
+const context=vm.createContext(sandbox);
+const scripts=[...fs.readFileSync(path.join(web,"index.html"),"utf8").matchAll(/<script[^>]+src="([^"]+)"/g)].map(m=>m[1]);
+assert.deepEqual(scripts,["manager.js","engine.js","app.js"]);
+for(const f of scripts)vm.runInContext(fs.readFileSync(path.join(web,f),"utf8"),context);
+const click=dataset=>listeners.click({target:{closest:()=>({dataset,disabled:false})}});
+const change=(id,value)=>listeners.change({target:{id,value}});
+const saved=()=>JSON.parse(store.get("flutlicht-spielstand-v1"));
+click({action:"new-career"});click({club:"9"});click({action:"start"});
+assert(app.innerHTML.includes("Privatkonto"));assert(app.innerHTML.includes("Jahresgehalt brutto"));
+click({page:"private"});assert(app.innerHTML.includes("Privatleben"));
+change("manager-name","M. Schallo");assert.equal(saved().manager.name,"M. Schallo");
+click({privateTab:"assets"});assert(!app.innerHTML.includes("American-Football-Team"));assert(!app.innerHTML.includes("Privatinsel"));assert(!app.innerHTML.includes("1 Mrd. €"));assert(app.innerHTML.includes("Deine Entdeckungen"));
+const originalClub=saved().teams[9].budget;
+click({privateBuy:"compact"});assert.equal(saved().manager.cash,10000);assert.equal(saved().teams[9].budget,originalClub);assert(app.innerHTML.includes('id="unlock-title"'));click({privateAction:"unlock-explore"});
+click({privateFilter:"Mein Besitz"});assert(app.innerHTML.includes("Gebrauchter Kleinwagen"));assert(!app.innerHTML.includes("Privatinsel"));
+click({privateSell:"compact"});assert.equal(saved().manager.cash,20500);assert.equal(saved().teams[9].budget,originalClub);
+click({privateTab:"family"});assert(app.innerHTML.includes("Neue Bekanntschaften"));change("manager-preference","weiblich");assert(app.innerHTML.includes("Lara"));assert(!app.innerHTML.includes(">Alex<"));
+click({privateMeet:"lara"});assert.equal(saved().manager.relationship.contactId,"lara");
+click({privateActivity:"walk"});assert.equal(saved().manager.weeklyUsed,2);assert(app.innerHTML.includes("Verplant"));
+change("manager-routine","both");assert.equal(saved().manager.routine,"both");
+for(let i=0;i<4;i++){click({page:"dashboard"});click({action:"play"});while(app.innerHTML.includes('id="unlock-title"'))click({privateAction:"unlock-dismiss"});}
+assert.equal(saved().manager.elapsed,4);assert(saved().manager.lastPay.net>0);
+click({page:"private"});click({privateTab:"contract"});assert(app.innerHTML.includes("Gehaltsverhandlung"));assert(app.innerHTML.includes("Letzte Abrechnung"));
+const salary=saved().manager.annual;click({privateRaise:"5"});assert(saved().manager.offer);assert(app.innerHTML.includes("Unterschreiben"));click({privateAction:"accept-offer"});assert(saved().manager.annual>salary);
+click({privateTab:"overview"});assert(app.innerHTML.includes("M. Schallo"));assert(app.innerHTML.includes("Privates Tagebuch"));
+assert(context.Engine.isSave(saved()));
+const prior=saved();
+click({action:"home"});click({action:"continue"});click({page:"private"});assert(app.innerHTML.includes("M. Schallo"));
+assert.deepEqual(saved(),prior);
+console.log("Privatleben UI: Browser-Script-Reihenfolge, Dashboard, Besitz, Beziehungen, Gehaltsverhandlung und Speicherung geprüft.");

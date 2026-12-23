@@ -1,0 +1,97 @@
+const assert=require("node:assert/strict"), E=require("../web/engine"), M=E.Manager;
+const fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+const clone=o=>JSON.parse(JSON.stringify(o));
+const random=(rng,fn)=>{const prev=Math.random;Math.random=rng;try{return fn()}finally{Math.random=prev}};
+const state=E.newGame(9),team=state.teams[9];
+assert.equal(E.ROLE_CODES.length,15);assert.equal(Object.keys(E.ATTRIBUTES).length,19);
+E.setFormation(state,"4-2-3-1");
+const slots=E.assignedSlots(team.squad,state.lineup,state.formation).flatMap(r=>r.slots);
+assert.deepEqual(slots.map(x=>x.role),["MS","LM","OM","RM","DM","DM","LV","IV","IV","RV","TW"]);
+assert.equal(new Set(slots.map(x=>x.player.id)).size,11);
+const p=team.squad.find(p=>p.role==="LV");assert(p);
+assert(E.roleStrength(p,"LV")>E.roleStrength(p,"MS"));
+const target="RV",initial=E.positionFamiliarity(p,target);
+E.startRetraining(state,p.id,target);assert.equal(p.retraining,target);
+E.setTrainingPlan(state,"regeneration","normal");
+random(()=>.5,()=>assert(E.train(state)));assert(E.positionFamiliarity(p,target)>initial);
+assert(!E.train(state));assert(state.training.lastReport.retraining.some(x=>x.id===p.id));
+const progress=E.positionFamiliarity(p,target);
+E.cancelRetraining(state,p.id);assert.equal(p.retraining,null);
+assert.equal(E.positionFamiliarity(p,target),progress);
+E.startRetraining(state,p.id,target);
+state.trained=false;p.injury={type:"Testverletzung",remaining:2};
+random(()=>.5,()=>assert(E.train(state)));assert.equal(E.positionFamiliarity(p,target),progress);
+p.injury=null;state.trained=false;p.affinity[target]=99;
+random(()=>.5,()=>assert(E.train(state)));assert.equal(p.retraining,null);
+assert.equal(p.affinity[target],100);
+assert(state.inbox.items.some(x=>x.title==="Position erlernt"&&x.playerId===p.id));
+E.changePrimaryRole(state,p.id,target);assert.equal(p.role,target);assert.equal(p.affinity.LV,100);
+assert(E.validateLineup(state));
+E.startRetraining(state,p.id,"DM");p.affinity.DM=99;state.trained=false;
+random(()=>.5,()=>assert(E.train(state)));E.changePrimaryRole(state,p.id,"DM");
+assert.equal(p.role,"DM");assert.equal(p.pos,"MF");assert.equal(p.affinity.RV,100);
+assert(E.isSave(clone(state)));
+assert.throws(()=>E.startRetraining(state,p.id,"TW"));
+const options=E.marketPlayers(state,{role:"LV",sort:"role-desc"});
+assert(options.length>0&&options.every(x=>x.p.pos==="ABW"&&E.positionFamiliarity(x.p,"LV")>=80));
+assert(options.every((x,i)=>!i||options[i-1].sortValue>=x.sortValue));
+console.log("15 Positionen, 19 Attribute, Zuordnung, Positionsstärke, Umschulung, Hauptpositionswechsel, Filter geprüft.");
+
+const injuryState=E.newGame(9);E.setTrainingPlan(injuryState,"balanced","high");
+random(()=>0,()=>assert(E.train(injuryState)));
+const injury=injuryState.inbox.items.find(x=>x.title==="Trainingsverletzung");
+assert(injury&&injury.playerId&&E.findPlayer(injuryState,injury.playerId).p.injury);
+const match=E.newGame(9);
+random(()=>.001,()=>E.playRound(match));
+assert(match.inbox.items.some(x=>x.title==="Verletzung"));
+assert(match.inbox.items.some(x=>x.title==="Spielsperre"));
+const matches=match.inbox.items.filter(x=>x.category==="medizin"&&["Verletzung","Spielsperre"].includes(x.title));
+assert(matches.every(x=>E.findPlayer(match,x.playerId).t.id===match.clubId));
+const warn=E.newGame(9);warn.career.confidence=30;E.officeData(warn).fans=25;
+E.checkInboxWarnings(warn);const count=E.unreadCount(warn);assert.equal(count,2);
+E.checkInboxWarnings(warn);assert.equal(E.unreadCount(warn),count);
+const msg=warn.inbox.items[0];E.readMessage(warn,msg.id);assert.equal(E.unreadCount(warn),1);
+const persisted=E.upgrade(clone(warn));assert.equal(E.unreadCount(persisted),1);
+E.readAllMessages(persisted);assert.equal(E.unreadCount(persisted),0);
+M.meet(warn,"lara");
+for(let i=0;i<4;i++)random(()=>.5,()=>E.playRound(warn));
+assert(warn.inbox.items.some(x=>x.title==="Beziehungswarnung"));
+assert(E.isSave(clone(warn)));
+
+const legacy=E.newGame(9);delete legacy.positionSchema;delete legacy.inbox;
+for(const t of legacy.teams)for(const p of t.squad){
+  delete p.role;delete p.affinity;delete p.retraining;
+  for(const key of ["acceleration","crossing","dribbling","vision","marking","anticipation","strength","composure"])delete p.attributes[key];
+}
+const lp=legacy.teams[9].squad[5];lp.injury={type:"Zerrung",remaining:2};lp.suspension=1;
+assert(E.isSave(legacy));const upgraded=E.upgrade(clone(legacy));assert(E.isSave(upgraded));
+const after=E.findPlayer(upgraded,lp.id).p;assert.equal(after.rating,lp.rating);
+assert.equal(after.wage,lp.wage);assert.equal(upgraded.manager.cash,legacy.manager.cash);
+for(const k in lp.attributes)assert.equal(after.attributes[k],lp.attributes[k]);
+assert(upgraded.inbox.items.some(x=>x.title==="Verletzung"&&x.playerId===lp.id));
+assert(upgraded.inbox.items.some(x=>x.title==="Spielsperre"&&x.playerId===lp.id));
+assert.deepEqual(E.upgrade(clone(legacy)),upgraded);
+console.log("Trainings- und Spielverletzungen, Sperren, Vorstand, Fans, Beziehung, Gelesen-Status, Altspeicher geprüft.");
+
+// UI ohne externe Browser-Abhängigkeiten.
+const listeners={},store=new Map([["flutlicht-spielstand-v1",JSON.stringify(upgraded)]]);
+const app={innerHTML:"",addEventListener:(type,fn)=>listeners[type]=fn};
+function boot(){vm.runInNewContext(fs.readFileSync(path.join(__dirname,"../web/app.js"),"utf8"),{
+ window:{Engine:E,scrollTo(){}},document:{getElementById:()=>app},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},navigator:{},location:{protocol:"file:"},Intl,console,URL,Blob,confirm:()=>true});}
+const click=dataset=>listeners.click({target:{closest:()=>({dataset,disabled:false})}});
+const change=(id,value)=>listeners.change({target:{id,value}});
+const saved=()=>JSON.parse(store.get("flutlicht-spielstand-v1"));
+boot();click({action:"continue"});assert(app.innerHTML.includes("inbox-bell"));
+click({inboxAction:"toggle"});assert(app.innerHTML.includes("Verletzung"));assert(app.innerHTML.includes("Spielsperre"));
+change("inbox-filter","medizin");assert(app.innerHTML.includes(lp.name));
+const med=saved().inbox.items.find(x=>x.playerId===lp.id);
+click({inboxId:String(med.id)});assert(app.innerHTML.includes("Spielerprofil"));
+assert(saved().inbox.items.find(x=>x.id===med.id).read);
+assert(app.innerHTML.includes("Positionen & Eignung"));
+change("retrain-target-"+lp.id,"DM");click({retrainStart:lp.id,retrainRole:"DM"});
+assert.equal(E.findPlayer(saved(),lp.id).p.retraining,"DM");
+click({inboxAction:"toggle"});click({inboxAction:"readall"});assert.equal(E.unreadCount(saved()),0);
+boot();click({action:"continue"});click({inboxAction:"toggle"});
+assert(app.innerHTML.includes("0 ungelesen"));
+assert(E.isSave(saved()));
+console.log("Glocke, Filter, Meldungsnavigation, Profil-Umschulung und Reload der UI geprüft.");
