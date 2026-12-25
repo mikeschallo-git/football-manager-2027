@@ -53,6 +53,39 @@ function matchup(g){return `<div class="matchup"><div>${icon(team(g.home),"big")
 function table(rows, compact=false,division=null,offset=0){
   return `<div class="table-wrap"><table class="standings"><thead><tr><th>Pl.</th><th>Verein</th><th>Sp.</th>${compact?"":"<th>S</th><th>U</th><th>N</th><th>Tore</th>"}<th>Diff.</th><th>Pkt.</th></tr></thead><tbody>${rows.map((t,i)=>`<tr class="${t.id===state.clubId?"own":""}"><td class="position ${!compact&&division>1&&i<2?"promotion":!compact&&division&&division<3&&i>=16?"relegation":""}">${offset+i+1}</td><td><div class="teamname">${icon(t)}<span>${esc(t.name)}</span></div></td><td>${t.played}</td>${compact?"":`<td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf}:${t.ga}</td>`}<td>${fmt(t.gd)}</td><td class="points">${t.pts}</td></tr>`).join("")}</tbody></table></div>`;
 }
+function shield2(t){
+ const color=esc(t.color),shape=t.id%3;
+ const f=shape===0?"M6 7L36 3L66 7V38Q66 63 36 76Q6 63 6 38Z":shape===1?"M36 4A32 36 0 1 1 35.99 4Z":"M4 13L36 3L68 13L64 54L36 76L8 54Z";
+ return `<svg class="shield2" aria-hidden="true" viewBox="0 0 72 80"><path d="${f}" fill="${color}" stroke="#fff" stroke-width="3"/><path d="${f}" fill="none" transform="translate(4 4) scale(.89)" stroke="#fff" stroke-width="1.5"/><path d="M36 9l2 5 6 .5-4.5 4 1 5-4.5-3-5 3 1-5-4-4 6-.5Z" fill="#fff"/><path d="M22 51L25 56L25 51ZM29 51V60L34 64V51ZM38 51V64L43 60V51ZM47 51V56L50 51Z" fill="white"/><rect x="7" y="26" width="58" height="22" rx="3" fill="#101e20" fill-opacity=".85"/><text x="36" y="43" fill="white" text-anchor="middle" font-size="${t.short.length>3?13:18}" font-weight="900" font-style="italic">${esc(t.short)}</text></svg>`;
+}
+function home2(){
+ const c=club(),s=state;
+ return `<header class="head2"><button data-action="home" aria-label="Hauptmenü">${shield2(c)}<span>${esc(c.name)}<small>${esc(E.leagueName(c.division))} · Saison ${s.season} · ${s.round}/34</small></span></button><button data-rc="tab" data-v="4" aria-label="Suche">${glyph90("M19 11A8 8 0 1 1 3 11A8 8 0 1 1 19 11M17 17L22 22")}</button>${newsBell()}</header>`;
+}
+function matchday2(c,g,prep,odds){
+ const s=state,x=s.plus,done=Number(prep.checked)+Number(prep.trained),fitness=Math.round(c.squad.filter(p=>s.lineup.includes(p.id)).reduce((v,p)=>v+p.fitness,0)/(s.lineup.length||1));
+ const side=t=>`<div>${shield2(t)}<b>${esc(t.name)}</b></div>`;
+ const task=(ok,name,info,path,page,action,label)=>`<div class="task2"><button data-page="${page}"><i>${glyph90(ok?"M4 12L9 17L20 6":path)}</i><span>${name}<small>${esc(info)}</small></span></button><button ${action?'data-action="'+action+'"':'data-page="'+page+'"'}>${label}</button></div>`;
+ const chance=odds?Math.round(100*odds.chance):0;
+ return `<div class="day2" aria-label="Managerzentrale">
+ <article class="stadium2">
+ <div class="time2"><b>${g.home===c.id?"Heimspiel":"Auswärtsspiel"}</b><button data-rc="tab" data-v="1">${glyph90("M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7")} Kalender</button></div>
+ <h1>${s.round+1}. SPIELTAG</h1>
+ <div class="sides2">${side(team(g.home))}<em>VS</em>${side(team(g.away))}</div>
+ ${odds?`<div class="odds2" aria-label="Siegchance in der Liga"><span>Siegchance</span><i><b style="width:${chance}%"></b></i><strong>${chance} %</strong></div>`:"Startelf unvollständig"}
+ </article>
+ <section class="prep2">
+ <div class="check2"><h2>Vorbereitung</h2><span aria-label="${done} von 2 erledigt">${done} / 2</span></div>
+ ${task(prep.checked,"Aufstellung",s.formation+" · "+s.lineup.length+"/11 Spieler","M8 3L2 6L4 12L7 11V21H17V11L20 12L22 6L16 3Q12 10 8 3Z","tactics",odds&&!prep.checked?"check-xi":"",odds&&!prep.checked?"Bestätigen":"Bearbeiten")}
+ ${task(prep.trained,"Training",prep.trained?"Abgeschlossen":E.TRAINING_FOCI[s.training.focus]+" · "+E.INTENSITIES[s.training.intensity],"M3 8V16M6 5V19M18 5V19M21 8V16M6 12H18","training",s.trained?"":"run-training",s.trained?"Bericht":"Trainieren")}
+ <p>${!odds?"Wähle elf einsatzbereite Spieler.":prep.limited?"Ohne Vorbereitung höchstens 30 % · regulär "+Math.round(odds.normal*100)+" %":"Gegner spielt voraussichtlich "+esc(odds.opponentTactic.toLowerCase())+". Live-Spiel freigeschaltet."}</p>
+ <div class="play2">${odds?`<button data-action="play" aria-label="Spieltag simulieren">Simulieren ${glyph90("M4 6L12 12L4 18ZM12 6L20 12L12 18Z")}</button><button data-live="start" ${prep.limited?"disabled":""}>${glyph90(prep.limited?"M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10":"M6 4L20 12L6 20Z")} Live-Spiel</button>`:'<button data-page="tactics">Startelf wählen</button>'}</div>
+ </section></div>
+ <div class="quick2">${[[0,"Zentrale","M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"],[2,"Kabine","M3 4H21V17H10L4 21V17H3ZM8 9H16M8 13H13"],[3,"FanZone","M3 9L18 4V19L3 15ZM6 16L7 21H11L10 17M21 9V14"],[6,"Trainer","M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21Q4 14 12 14T20 21"]].map(([i,n,p])=>`<button data-rc="tab" data-v="${i}">${glyph90(p)}${n}</button>`).join("")}</div>
+ <div class="health2" title="${esc(E.difficultyOf(s).name)}"><button data-page="training">${fitness} % Fitness · ${c.squad.filter(p=>p.injury).length} verletzt · ${c.squad.filter(p=>p.suspension).length} gesperrt</button><button data-page="squad">Moral ↗︎</button></div>
+ ${x.widgets[0]?x.bookmarks.map(id=>E.findPlayer(s,id)?.p).filter(Boolean).slice(0,4).map(playerLink).join(" "):""}${cupShortcut()}`;
+}
+
 function dashboard(){
   if(state.summer||state.round===34)return summerPage();
   const c=club(),g=E.nextGame(state),prep=E.preparation(state),odds=E.forecast(state),b=E.boardStatus(state);
@@ -62,22 +95,10 @@ function dashboard(){
     const f=r.find(x=>[x.home,x.away].includes(c.id)),diff=(f.hg-f.ag)*(f.home===c.id?1:-1);
     return diff>0?"S":diff<0?"N":"U";
   });
-  const task=(done,name,detail,target,action)=>`<div class="prep-row"><button data-page="${target}"><i class="${done?"done":""}">${done?"✓":"○"}</i><span><b>${name}</b><small>${detail}</small></span></button>${action}</div>`;
   const link=(target,name,value,detail)=>`<button data-page="${target}"><small>${name} ↗</small><strong>${value}</strong><small>${detail}</small></button>`;
-  return title("Managerzentrale",esc(c.name)+" · "+(g?"Spieltag "+(state.round+1)+" von 34":"Saison abgeschlossen")+" · "+E.difficultyOf(state).name)+
-  `<div class="hub">
-    <section class="panel game-focus"><div class="panel-head"><h2>${g?(g.home===c.id?"Heimspiel":"Auswärtsspiel"):"Saisonbilanz"}</h2><button class="text-btn" data-page="fixtures">Spielplan →</button></div>
-    ${g?matchup(g).replace('>–</div>','>VS</div>'):`<div class="finish"><strong>Platz ${rank()} · ${3*c.w+c.d} Punkte</strong><p>Meister der ${E.leagueName(c.division)} · ${esc(rows[0].name)}</p></div>`}
-    ${odds?`<div class="chance"><span>Siegchance in der Liga</span><strong>${pct(odds.chance)}</strong></div><div class="meter"><i style="width:${100*odds.chance}%"></i></div><p class="${prep.limited?"prep-warn":""}">${prep.limited?"Ohne Vorbereitung höchstens 30 %. Regulär "+pct(odds.normal)+".":"Deine Vorbereitung hebt die 30-%-Grenze auf."}</p>${state.difficulty!=="classic"?`<small class="footnote">Gegner voraussichtlich ${odds.opponentTactic.toLowerCase()}.</small>`:""}`:g?"<p>Für die Prognose fehlt eine gültige Startelf.</p>":""}
-    ${g&&!odds?'<button class="primary" data-page="tactics">Startelf vervollständigen →</button>':mainAction()}${g&&odds?`<button class="secondary live-open" data-live="start" ${prep.limited?"disabled":""}>${prep.limited?"Live-Spiel · erst vorbereiten":"Live-Spiel starten →"}</button>`:""}</section>
-    <section class="panel prep-box"><div class="panel-head"><h2>${g?"Spielvorbereitung":"Saisonabschluss"}</h2><span>${g?Number(prep.checked)+Number(prep.trained)+" von 2 erledigt":E.leagueName(c.division)}</span></div>
-    ${g?task(prep.checked,"Aufstellung",state.formation+" · "+state.lineup.length+"/11 Spieler","tactics",odds&&!prep.checked?'<button class="secondary" data-action="check-xi">Bestätigen</button>':'<button class="secondary" data-page="tactics">Bearbeiten</button>')+
-    task(prep.trained,"Training",state.trained?"Abgeschlossen":prep.trained?"Trainingslager":E.TRAINING_FOCI[state.training.focus]+" · "+E.INTENSITIES[state.training.intensity],"training",state.trained?'<button class="secondary" data-page="training">Bericht</button>':'<button class="secondary" data-action="run-training">Trainieren</button>')+
-    `<div class="prep-links"><button class="text-btn" data-page="squad">Moral & Ansprache →</button><button class="text-btn" data-page="tactics">Matchplan & Startelf →</button><button class="text-btn" data-page="training">Trainingsplan →</button></div>`:`<p>${c.w} Siege · ${c.d} Remis · ${c.l} Niederlagen</p><p>${rank()<=b.goal?"Saisonziel erreicht":"Saisonziel verfehlt"} · Zielplatz ${b.goal}</p><button class="text-btn" data-page="league">Abschlusstabelle & Historie →</button>`}
-    <button class="hub-health" data-page="training">${c.squad.filter(p=>p.injury).length} verletzt · ${c.squad.filter(p=>p.suspension).length} gesperrt · Startelf-Fitness ${state.lineup.length?Math.round(c.squad.filter(p=>state.lineup.includes(p.id)).reduce((v,p)=>v+p.fitness,0)/state.lineup.length):"–"} % →</button></section>
-    </div>${g?cupShortcut():""}
+  return matchday2(c,g,prep,odds)+`
     <div class="hub-links">${link("league","Tabellenplatz",rank()+". Platz",3*c.w+c.d+" Punkte · Ziel Platz "+b.goal)}${link("market","Vereinsbudget",moneyShort(c.budget),"Zum Transfermarkt")}${link("career","Vorstandsvertrauen",b.confidence+" %",state.career.offers.length+" Vereinsangebote")}${link("private","Privatkonto",moneyShort(manager().cash),"Jahresgehalt brutto "+moneyShort(manager().annual))}</div>
-    <div class="hub"><section class="panel"><div class="panel-head"><h2>${E.leagueName(c.division)} · Dein Umfeld</h2><button class="text-btn" data-page="league">Alle 18 →</button></div>${table(rows.slice(offset,offset+5),true,null,offset)}
+    <div class="hub"><section class="panel"><div class="panel-head"><h2>${E.leagueName(c.division)} · Dein Umfeld</h2><button class="text-btn" data-page="league">Alle ${rows.length} →</button></div>${table(rows.slice(offset,offset+5),true,null,offset)}
     <div class="form"><span>Form</span>${form.map(f=>`<b class="form-${f}">${f}</b>`).join("")||"–"}</div>
     ${last?`<button class="text-btn" data-action="last-fixture">${esc(team(last.home).name)} ${score(last)} ${esc(team(last.away).name)} →</button>`:""}</section>
     <section class="panel news"><div class="panel-head"><h2>Letzte Vereinsereignisse</h2><button class="text-btn" data-page="scouting">Scouting · ${state.scouting.reports.length} Berichte →</button></div>${state.news.slice(0,4).map(n=>`<div class="news-item"><span class="news-dot active"></span><div><strong>${esc(n.title)}</strong><p>${esc(n.body)}</p></div></div>`).join("")}</section></div>`;
@@ -296,11 +317,11 @@ function office(){const c=club();return title("Verein","Verwalte deinen Spielsta
   `<div class="dash-grid"><section class="panel"><div class="panel-head"><h2>Finanzen</h2></div><span class="small-muted">Verfügbares Budget</span><div class="big-number">${money(c.budget)}</div><p class="footnote">Gehälter pro Ligaspieltag: ${money(E.payroll(c))}. Personal und Vereinsbetrieb: ${money(E.clubCosts(state))} pro Ligaspieltag. Einnahmen und Ausgaben werden automatisch verbucht.</p></section>
   <section class="panel"><div class="panel-head"><h2>Spielstand</h2><span>${status()}</span></div><p>Deine Karriere wird nach jeder Änderung automatisch in diesem Browser gespeichert. Erstelle zusätzlich eine Sicherung, um sie später auf ein anderes Gerät zu übertragen.</p><div class="actions"><button class="secondary" data-action="export">Exportieren</button><button class="secondary" data-action="import">Importieren</button></div><hr><button class="danger" data-action="reset">Neue Karriere beginnen</button></section>
   <section class="panel"><h2>Spielschwierigkeit</h2>${gameDifficultyControls("game-difficulty",state.difficulty)}<p class="footnote">Die Einstellung gilt ab sofort und bleibt im Spielstand gespeichert. Keine Verträge, Gegenstände oder bisherigen Ergebnisse werden zurückgesetzt.</p></section>
-  <section class="panel"><h2>Offline-Modus</h2><p>${connection90()}</p><p class="footnote">Football Manager 2027 · Version 1.0-rc1</p></section></div>`;}
+  <section class="panel"><h2>Offline-Modus</h2><p>${connection90()}</p><p class="footnote">Football Manager 2027 · Version 1.0-rc2</p></section></div>`;}
 function brandMark(){return '<img class="fm-mark" src="icon-192.png" width="48" height="48" alt="">';}
 function launchScreen(){
   const career=state?`<div class="saved-career">${icon(club(),"big")}<div><small>Aktuelle Karriere</small><strong>${esc(club().name)}</strong><span>Saison ${state.season} · ${state.round}/34 Spieltage</span></div></div>`:"";
-  return `<div class="launch-screen"><header class="launch-top"><div class="launch-logo">${brandMark()}<span>FOOTBALL MANAGER <b>2027</b></span></div><span class="launch-version">Version 1.0-rc1</span></header>
+  return `<div class="launch-screen"><header class="launch-top"><div class="launch-logo">${brandMark()}<span>FOOTBALL MANAGER <b>2027</b></span></div><span class="launch-version">Version 1.0-rc2</span></header>
   ${showNotice()}
   <main class="launch-grid">
     <figure class="cover-frame"><img src="cover.webp" width="1024" height="1536" alt="Cover von Football Manager 2027 mit M. Schallo im Businessanzug"></figure>
@@ -741,8 +762,8 @@ function render(){
   if(state.live){app.innerHTML=liveView();return;}
   if(state.pendingCup){app.innerHTML=pendingCupView();return;}
   const views={hub:hubView,personnel:personnelPage,business,fans,dashboard,summer:summerPage,squad,tactics,training,league,cups,fixtures,market,scouting,office,profile,career:careerPage,private:privateLife};
-  app.innerHTML=`<div class="shell" data-view="${page}" ${M.pendingUnlock(manager())!==null||E.pendingTrophy(state)?"inert":""}><aside class="sidebar"><button class="brand brand-home" data-action="home" aria-label="Hauptmenü">${brandMark()}<div><strong>FM 2027</strong><small>Hauptmenü</small></div></button><div class="current-team">${icon(club(),"big")}<div><b>${esc(club().name)}</b><small>${E.leagueName(club().division)} · Saison ${state.season}</small></div></div><nav>${nav.map(([key,label,symbol])=>`<button class="${page===key?"active":""}" data-page="${key}"><span class="nav-icon">${symbol}</span><span>${label}</span></button>`).join("")}</nav><div class="sidebar-foot"><span class="online-dot"></span> ${status()}<small>Version 1.0-rc1</small></div></aside>
-  <main class="content"><div class="topbar"><button class="home90" data-action="home" aria-label="Hauptmenü">${icon(club())}<b>${esc(club().name)}</b></button><span>${E.leagueName(club().division).toUpperCase()}</span><div class="topbar-right"><span>Saison ${state.season} · ${state.summer?(state.summer.phase==="review"?"Saisonabschluss":"Sommerpause "+state.summer.week+"/"+E.SUMMER_WEEKS):state.round+"/34"}</span>${newsBell()}</div></div>${showNotice()}${extrasRC()}${views[page]()}</main>${mobile90()}</div><input id="import-file" type="file" accept=".json,application/json" hidden>${unlockDialog()}${trophyDialog()}`;
+  app.innerHTML=`<div class="shell" data-view="${page}" data-day="${page==="dashboard"&&!state.summer?1:0}" ${M.pendingUnlock(manager())!==null||E.pendingTrophy(state)?"inert":""}><aside class="sidebar"><button class="brand brand-home" data-action="home" aria-label="Hauptmenü">${brandMark()}<div><strong>FM 2027</strong><small>Hauptmenü</small></div></button><div class="current-team">${icon(club(),"big")}<div><b>${esc(club().name)}</b><small>${E.leagueName(club().division)} · Saison ${state.season}</small></div></div><nav>${nav.map(([key,label,symbol])=>`<button class="${page===key?"active":""}" data-page="${key}"><span class="nav-icon">${symbol}</span><span>${label}</span></button>`).join("")}</nav><div class="sidebar-foot"><span class="online-dot"></span> ${status()}<small>Version 1.0-rc2</small></div></aside>
+  <main class="content">${page==="dashboard"&&!state.summer?home2():`<div class="topbar"><button class="home90" data-action="home" aria-label="Hauptmenü">${icon(club())}<b>${esc(club().name)}</b></button><span>${E.leagueName(club().division).toUpperCase()}</span><div class="topbar-right"><span>Saison ${state.season} · ${state.summer?(state.summer.phase==="review"?"Saisonabschluss":"Sommerpause "+state.summer.week+"/"+E.SUMMER_WEEKS):state.round+"/34"}</span>${newsBell()}</div></div>`}${showNotice()}${extrasRC()}${views[page]()}</main>${mobile90()}</div><input id="import-file" type="file" accept=".json,application/json" hidden>${unlockDialog()}${trophyDialog()}`;
   if(page==="hub"){const a=app.querySelector?.(".railRC .selected");if(a?.parentElement)a.parentElement.scrollLeft=Math.max(0,a.offsetLeft-a.parentElement.offsetLeft-70);}
   if(M.pendingUnlock(manager())!==null)document.getElementById("unlock-confirm")?.focus?.();else if(E.pendingTrophy(state))document.getElementById("trophy-confirm")?.focus?.();
 }
@@ -1178,7 +1199,7 @@ async function check90(){
       reg.active.postMessage("check90",[channel.port2]);
     });
     if(seq!==checkSeq90)return;
-    if(result==="1.0-rc1")update90("✓ Offline bereit",true);
+    if(result==="1.0-rc2")update90("✓ Offline bereit",true);
     else update90("Offline-Speicher unvollständig · online neu öffnen");
   }catch{if(seq===checkSeq90)update90("Offline-Start ungeprüft · online neu öffnen")}
 }
@@ -1260,7 +1281,7 @@ function boardRC(){
 }
 function extrasRC(){
  const x=state.plus;
- if(page==="dashboard")return `<div class="rc compactRC">${tabRC(0,"✦ Zentrale")}${tabRC(4,"Suche")}${tabRC(1)}${x.widgets[0]?x.bookmarks.map(id=>E.findPlayer(state,id)?.p).filter(Boolean).slice(0,4).map(playerLink).join(""):""}</div>`+(x.wrap?panelRC("Saisonrückblick",storyRC(x.records[0])+tabRC(8,"Zum Archiv")+buttonRC("dismiss","Schließen")):"");
+ if(page==="dashboard")return (state.summer?tabRC(0):"")+(x.wrap?panelRC("Saisonrückblick",storyRC(x.records[0])+tabRC(8,"Zum Archiv")+buttonRC("dismiss","Schließen")):"");
  if(page==="tactics")return boardRC();
  if(page==="profile"){
   const p=E.findPlayer(state,profileId)?.p;if(!p)return "";
