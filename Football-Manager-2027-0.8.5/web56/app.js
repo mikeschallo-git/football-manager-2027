@@ -8,6 +8,7 @@ let leagueView=null,fixtureDivision=null,chooseDivision=1,cupView="national",cup
 let newDifficulty="hard",inboxOpen=false,inboxFilter="all",roleDrafts={};
 let launch=true, choosing=false, formationDraft=null, compareTarget=null, compareOwn=null;
 let profileId=null,profileBack="squad",scoutTab="Spielersuche",scoutPosition="Alle",scoutMaxAge=40,scoutMinRating=0,scoutMinPotential=0,scoutSearch="",scoutLimit=30;
+let helpOpen=false,helpTopic="",helpQuery="",helpScroll=0;
 let state=null, page="dashboard", chosen=0, sortKey="pos", shownRound=0, offlineReady=false, notice="", saveError=false;
 try {const raw=localStorage.getItem(SAVE);if(raw){const parsed=JSON.parse(raw);if(E.isSave(parsed))state=E.upgrade(parsed);else notice="Der gespeicherte Spielstand ist nicht kompatibel.";}}catch(e){saveError=true;notice="Die lokale Speicherung ist nicht verfügbar.";}
 const club=()=>state.teams[state.clubId], team=id=>state.teams[id];
@@ -60,7 +61,7 @@ function shield2(t){
 }
 function home2(){
  const c=club(),s=state;
- return `<header class="head2"><button data-action="home" aria-label="Hauptmenü">${shield2(c)}<span>${esc(c.name)}<small>${esc(E.leagueName(c.division))} · Saison ${s.season} · ${s.round}/34</small></span></button><button data-rc="tab" data-v="4" aria-label="Suche">${glyph90("M19 11A8 8 0 1 1 3 11A8 8 0 1 1 19 11M17 17L22 22")}</button>${newsBell()}</header>`;
+ return `<header class="head2"><button data-action="home" aria-label="Hauptmenü">${shield2(c)}<span>${esc(c.name)}<small>${esc(E.leagueName(c.division))} · Saison ${s.season} · ${s.round}/34</small></span></button><button data-rc="tab" data-v="4" aria-label="Suche">${glyph90("M19 11A8 8 0 1 1 3 11A8 8 0 1 1 19 11M17 17L22 22")}</button>${helpButton()}${newsBell()}</header>`;
 }
 function matchday2(c,g,prep,odds){
  const s=state,x=s.plus,done=Number(prep.checked)+Number(prep.trained),fitness=Math.round(c.squad.filter(p=>s.lineup.includes(p.id)).reduce((v,p)=>v+p.fitness,0)/(s.lineup.length||1));
@@ -317,11 +318,11 @@ function office(){const c=club();return title("Verein","Verwalte deinen Spielsta
   `<div class="dash-grid"><section class="panel"><div class="panel-head"><h2>Finanzen</h2></div><span class="small-muted">Verfügbares Budget</span><div class="big-number">${money(c.budget)}</div><p class="footnote">Gehälter pro Ligaspieltag: ${money(E.payroll(c))}. Personal und Vereinsbetrieb: ${money(E.clubCosts(state))} pro Ligaspieltag. Einnahmen und Ausgaben werden automatisch verbucht.</p></section>
   <section class="panel"><div class="panel-head"><h2>Spielstand</h2><span>${status()}</span></div><p>Deine Karriere wird nach jeder Änderung automatisch in diesem Browser gespeichert. Erstelle zusätzlich eine Sicherung, um sie später auf ein anderes Gerät zu übertragen.</p><div class="actions"><button class="secondary" data-action="export">Exportieren</button><button class="secondary" data-action="import">Importieren</button></div><hr><button class="danger" data-action="reset">Neue Karriere beginnen</button></section>
   <section class="panel"><h2>Spielschwierigkeit</h2>${gameDifficultyControls("game-difficulty",state.difficulty)}<p class="footnote">Die Einstellung gilt ab sofort und bleibt im Spielstand gespeichert. Keine Verträge, Gegenstände oder bisherigen Ergebnisse werden zurückgesetzt.</p></section>
-  <section class="panel"><h2>Offline-Modus</h2><p>${connection90()}</p><p class="footnote">Football Manager 2027 · Version 1.0-rc2</p></section></div>`;}
+  <section class="panel"><h2>Offline-Modus</h2><p>${connection90()}</p><p class="footnote">Football Manager 2027 · Version 1.0-rc2.1</p></section></div>`;}
 function brandMark(){return '<img class="fm-mark" src="icon-192.png" width="48" height="48" alt="">';}
 function launchScreen(){
   const career=state?`<div class="saved-career">${icon(club(),"big")}<div><small>Aktuelle Karriere</small><strong>${esc(club().name)}</strong><span>Saison ${state.season} · ${state.round}/34 Spieltage</span></div></div>`:"";
-  return `<div class="launch-screen"><header class="launch-top"><div class="launch-logo">${brandMark()}<span>FOOTBALL MANAGER <b>2027</b></span></div><span class="launch-version">Version 1.0-rc2</span></header>
+  return `<div class="launch-screen"><header class="launch-top"><div class="launch-logo">${brandMark()}<span>FOOTBALL MANAGER <b>2027</b></span></div><span class="launch-version">Version 1.0-rc2.1</span></header>
   ${showNotice()}
   <main class="launch-grid">
     <figure class="cover-frame"><img src="cover.webp" width="1024" height="1536" alt="Cover von Football Manager 2027 mit M. Schallo im Businessanzug"></figure>
@@ -332,14 +333,14 @@ function launchScreen(){
         ${state?'<button class="launch-primary" data-action="continue">Karriere fortsetzen <span>→</span></button>':''}
         <button class="${state?'launch-secondary':'launch-primary'}" data-action="new-career">Neue Karriere <span>→</span></button>
         ${state?'<button class="launch-secondary" data-action="export">Spielstand exportieren</button>':''}
-        <button class="launch-secondary" data-action="import">Spielstand importieren</button><button class="launch-secondary" data-rc="slots">Spielstände</button><button class="launch-secondary" data-db="open">Datenbank-Editor</button><a class="launch-secondary edition-link" href="../web/">Zum bisherigen Modus</a>
+        <button class="launch-secondary tutorial-launch" data-help="index-open"><span aria-hidden="true">?</span> Tutorial &amp; Spielhilfe</button><button class="launch-secondary" data-action="import">Spielstand importieren</button><button class="launch-secondary" data-rc="slots">Spielstände</button><button class="launch-secondary" data-db="open">Datenbank-Editor</button><a class="launch-secondary edition-link" href="../web/">Zum bisherigen Modus</a>
       </div>
       <p class="launch-local">${connection90()}</p>
     </div>
   </main></div>`;
 }
 function welcome(){E.configure(dbPack&&dbUse?dbPack.clubs.length:60);if(chosen>=E.DOMESTIC)chosen=36;
-  return `<div class="welcome"><header class="welcome-header">${brandMark()}<div><strong>FOOTBALL MANAGER</strong><small>2027</small></div><button class="secondary" data-action="home">Hauptmenü</button></header>
+  return `<div class="welcome"><header class="welcome-header">${brandMark()}<div><strong>FOOTBALL MANAGER</strong><small>2027</small></div>${helpButton()}<button class="secondary" data-action="home">Hauptmenü</button></header>
   ${showNotice()}<main><div class="welcome-intro"><div><h1>Deinen Verein wählen</h1><p>${dbPack&&dbUse?dbPack.clubs.length-4:56} Vereine in drei Spielklassen stehen für deine Karriere zur Verfügung.</p></div><div class="welcome-stats"><strong>${E.DOMESTIC}</strong> Vereine <strong>34</strong> Spieltage</div></div>
   ${divisionTabs(chooseDivision,"choose-division")}<section class="club-grid" aria-label="Vereinsauswahl">${(dbPack&&dbUse?dbPack.clubs.map(t=>[t.name,t.short,t.color,Math.round(t.players.reduce((n,p)=>n+p.rating,0)/t.players.length)]):E.CLUBS).map(([name,short,color,strength],i)=>(i<(dbPack&&dbUse?dbPack.clubs.length-4:56)?Math.min(3,1+Math.floor(i/18)):0)===chooseDivision?`<button class="club-option ${chosen===i?"selected":""}" data-club="${i}">${icon({short,color},"big")}<span><b>${esc(name)}</b><small>Stärke ${strength}</small></span><span class="club-radio">${chosen===i?"✓":""}</span></button>`:"").join("")}</section>
   <section class="panel welcome-difficulty">${gameDifficultyControls("new-difficulty",newDifficulty)}${dbPack?`<label class="editor-use"><input type="checkbox" id="db-use" ${dbUse?"checked":""}> Eigenes Datenpaket verwenden</label>`:""}<button class="text-btn" data-db="open">Datenbank-Editor →</button></section>
@@ -715,7 +716,7 @@ function liveView(){
       return `<i title="${esc(player.name)}" class="${booked?"booked85":""}" style="left:${k?100-x:x}%;top:${y}%;background:${k?"#ffd692":"#d4fca1"};animation-duration:${own?4-plan.tempo:3}s;animation-delay:-${++number*.37}s">${number}</i>`;
     }).join("")).join("");
   }).join("");
-  return `<main class="live71 ${l.cup?"cup-live":""} ${liveTimer?"playing":""}">${showNotice()}<div class="panel-head"><h2>Live · ${l.cup?esc(E.cupLabel(state,l.cup)):"Spieltag "+(state.round+1)}</h2><div class="topbar-right"><b>${l.min}′ ${l.min===45?"Halbzeit":liveTimer?"":"Pause"}</b>${newsBell()}</div></div>
+  return `<main class="live71 ${l.cup?"cup-live":""} ${liveTimer?"playing":""}">${showNotice()}<div class="panel-head"><h2>Live · ${l.cup?esc(E.cupLabel(state,l.cup)):"Spieltag "+(state.round+1)}</h2><div class="topbar-right"><b>${l.min}′ ${l.min===45?"Halbzeit":liveTimer?"":"Pause"}</b>${helpButton()}${newsBell()}</div></div>
   <div class="dash-grid"><section class="panel">${matchup({...g,hg:l.hg,ag:l.ag})}${liveStatus85(g)}${l.film?filmRC(l.film):`<div class="field71 ${l.side?"reverse":""}">${dots}<b></b></div>`}${boardRC()}
   <div class="line71"><button class="primary" data-live="toggle">${liveTimer?"Pause":"Weiter"}</button><button class="secondary" data-live="step">+5 Min.</button><button class="secondary" data-live="finish">Bis Abpfiff</button></div>
   <div class="segments">${E.TACTICS.map(t=>`<button data-live="tactic" data-choice="${t}" class="${t===state.tactic?"selected":""}">${t}</button>`).join("")}</div>
@@ -753,23 +754,55 @@ function action71(d){
   }catch(e){stop71();notice=e.message;}
   render();return true;
 }
+function helpButton(){return '<button class="help-trigger" data-help="open" aria-label="Spielhilfe zum aktuellen Bereich öffnen" title="Spielhilfe">?</button>';}
+function helpContext(){
+ if(slotOpenRC)return "save";
+ if(dbOpen)return "database";
+ if(choosing)return "start";
+ if(launch||!state)return "";
+ if(state.live)return "live";
+ if(state.pendingCup)return "competitions";
+ if(page==="dashboard"&&state.summer)return "summer";
+ if(page==="hub")return ["hub","competitions","kabine","fans","hub","scouting","career","private","summer","save"][areaRC]||"hub";
+ return ({profile:"squad",league:"competitions",fixtures:"competitions",cups:"competitions",office:"business"})[page]||page;
+}
+function helpAction(value){
+ if(value==="close"){
+  helpOpen=false;helpTopic="";helpQuery="";render();window.scrollTo(0,helpScroll);
+  app.querySelector?.('[data-help="open"],[data-help="index-open"]')?.focus?.({preventScroll:true});return;
+ }
+ if(value==="open"||value==="index-open"){
+  helpScroll=window.scrollY||0;helpOpen=true;helpTopic=value==="open"?helpContext():"";helpQuery="";
+  if(state?.live)stop71();
+ }else if(!helpOpen)return;
+ else if(value==="index"){helpTopic="";helpQuery="";}
+ else if(value.startsWith("topic:")){const id=value.slice(6);if(!window.FMHelp.find(id))return;helpTopic=id;}
+ render();window.scrollTo(0,0);
+ app.querySelector?.(".help-close")?.focus?.({preventScroll:true});
+}
 function render(){
+  if(helpOpen){app.innerHTML=window.FMHelp.render(helpTopic,helpQuery);return;}
   if(state){E.configure(state.teams.length);E.plus(state);}
-  if(slotOpenRC){app.innerHTML='<main class="editor81">'+showNotice()+slotsViewRC()+'</main>';return;}
+  if(slotOpenRC){app.innerHTML='<main class="editor81"><div class="help-extra">'+helpButton()+'</div>'+showNotice()+slotsViewRC()+'</main>';return;}
   document.title=state&&!launch?"Football Manager 2027 – "+club().name:"Football Manager 2027";
-  if(dbOpen){app.innerHTML=databaseEditor();return;}
+  if(dbOpen){app.innerHTML='<div class="help-extra">'+helpButton()+'</div>'+databaseEditor();return;}
   if(launch||!state){app.innerHTML=(choosing?welcome():launchScreen())+'<input id="import-file" type="file" accept=".json,application/json" hidden>';return;}
   if(state.live){app.innerHTML=liveView();return;}
   if(state.pendingCup){app.innerHTML=pendingCupView();return;}
   const views={hub:hubView,personnel:personnelPage,business,fans,dashboard,summer:summerPage,squad,tactics,training,league,cups,fixtures,market,scouting,office,profile,career:careerPage,private:privateLife};
-  app.innerHTML=`<div class="shell" data-view="${page}" data-day="${page==="dashboard"&&!state.summer?1:0}" ${M.pendingUnlock(manager())!==null||E.pendingTrophy(state)?"inert":""}><aside class="sidebar"><button class="brand brand-home" data-action="home" aria-label="Hauptmenü">${brandMark()}<div><strong>FM 2027</strong><small>Hauptmenü</small></div></button><div class="current-team">${icon(club(),"big")}<div><b>${esc(club().name)}</b><small>${E.leagueName(club().division)} · Saison ${state.season}</small></div></div><nav>${nav.map(([key,label,symbol])=>`<button class="${page===key?"active":""}" data-page="${key}"><span class="nav-icon">${symbol}</span><span>${label}</span></button>`).join("")}</nav><div class="sidebar-foot"><span class="online-dot"></span> ${status()}<small>Version 1.0-rc2</small></div></aside>
-  <main class="content">${page==="dashboard"&&!state.summer?home2():`<div class="topbar"><button class="home90" data-action="home" aria-label="Hauptmenü">${icon(club())}<b>${esc(club().name)}</b></button><span>${E.leagueName(club().division).toUpperCase()}</span><div class="topbar-right"><span>Saison ${state.season} · ${state.summer?(state.summer.phase==="review"?"Saisonabschluss":"Sommerpause "+state.summer.week+"/"+E.SUMMER_WEEKS):state.round+"/34"}</span>${newsBell()}</div></div>`}${showNotice()}${extrasRC()}${views[page]()}</main>${mobile90()}</div><input id="import-file" type="file" accept=".json,application/json" hidden>${unlockDialog()}${trophyDialog()}`;
+  app.innerHTML=`<div class="shell" data-view="${page}" data-day="${page==="dashboard"&&!state.summer?1:0}" ${M.pendingUnlock(manager())!==null||E.pendingTrophy(state)?"inert":""}><aside class="sidebar"><button class="brand brand-home" data-action="home" aria-label="Hauptmenü">${brandMark()}<div><strong>FM 2027</strong><small>Hauptmenü</small></div></button><div class="current-team">${icon(club(),"big")}<div><b>${esc(club().name)}</b><small>${E.leagueName(club().division)} · Saison ${state.season}</small></div></div><nav>${nav.map(([key,label,symbol])=>`<button class="${page===key?"active":""}" data-page="${key}"><span class="nav-icon">${symbol}</span><span>${label}</span></button>`).join("")}</nav><div class="sidebar-foot"><span class="online-dot"></span> ${status()}<small>Version 1.0-rc2.1</small></div></aside>
+  <main class="content">${page==="dashboard"&&!state.summer?home2():`<div class="topbar"><button class="home90" data-action="home" aria-label="Hauptmenü">${icon(club())}<b>${esc(club().name)}</b></button><span>${E.leagueName(club().division).toUpperCase()}</span><div class="topbar-right"><span>Saison ${state.season} · ${state.summer?(state.summer.phase==="review"?"Saisonabschluss":"Sommerpause "+state.summer.week+"/"+E.SUMMER_WEEKS):state.round+"/34"}</span>${helpButton()}${newsBell()}</div></div>`}${showNotice()}${extrasRC()}${views[page]()}</main>${mobile90()}</div><input id="import-file" type="file" accept=".json,application/json" hidden>${unlockDialog()}${trophyDialog()}`;
   if(page==="hub"){const a=app.querySelector?.(".railRC .selected");if(a?.parentElement)a.parentElement.scrollLeft=Math.max(0,a.offsetLeft-a.parentElement.offsetLeft-70);}
   if(M.pendingUnlock(manager())!==null)document.getElementById("unlock-confirm")?.focus?.();else if(E.pendingTrophy(state))document.getElementById("trophy-confirm")?.focus?.();
 }
 app.addEventListener("click",event=>{
   const b=event.target.closest("button");if(!b||b.disabled)return;
   const d=b.dataset;
+  if(d.help){
+    if(d.help==="index-open")document.getElementById("menu90")?.close?.();
+    helpAction(d.help);return;
+  }
+  if(helpOpen)return;
   if(d.rc){rcAction(d.rc,b);return;}
   if(d.menu){const dialog=document.getElementById("menu90");if(d.menu==="open")dialog.showModal();else dialog.close();return;}
   if(state&&!launch&&M.pendingUnlock(manager())!==null){
@@ -857,6 +890,12 @@ app.addEventListener("click",event=>{
   }
 });
 app.addEventListener("input",e=>{
+  if(helpOpen&&e.target.id==="help-search"){
+    helpQuery=e.target.value;
+    const results=document.getElementById("help-results");
+    if(results)results.innerHTML=window.FMHelp.indexes(helpQuery);
+    return;
+  }
   if(e.target.id==="queryRC"){queryRC=e.target.value;render();const el=document.getElementById("queryRC");el.focus();el.setSelectionRange(queryRC.length,queryRC.length);return;}
   if(e.target.id==="market-search"){
     marketSearch=e.target.value;marketLimit=60;compareTarget=null;
@@ -868,6 +907,7 @@ app.addEventListener("input",e=>{
   render();const next=document.getElementById("scout-search");next?.focus?.();if(start!==null&&start!==undefined)next?.setSelectionRange?.(start,end);
 });
 app.addEventListener("change",async e=>{
+  if(helpOpen)return;
   if(e.target.id?.startsWith("plan82-")||e.target.id==="formation82"){
     stop71();notice="";
     try{
@@ -1159,7 +1199,7 @@ function trophyDialog(){
 }
 function pendingCupView(){
   const g=E.pendingCupGame(state),name=E.cupLabel(state,state.pendingCup.key),last=state.lastResult;
-  return `<main class="cup-pending81"><div class="panel-head"><h2>Spieltag ${state.round+1} · Liga abgeschlossen</h2><div class="topbar-right"><span class="competition-indicator">POKAL</span>${newsBell()}</div></div>${showNotice()}<section class="panel"><h3>Ergebnis der Liga</h3>${matchup(last)}</section><section class="panel cup-accent"><h2>${esc(name)}</h2>${matchup(g)}<p>Deine Mannschaft wurde nach dem Ligaspiel auf einsatzbereite Spieler aktualisiert. Der Spieltag wird nach dem Pokal abgeschlossen.</p><div class="actions"><button class="primary cup-button" data-live="start" ${E.preparation(state).limited?"disabled":""}>Pokal-Live-Spiel starten →</button><button class="secondary" data-live="cup-quick">Pokal direkt simulieren</button></div></section>${planPanel()}</main>`;
+  return `<main class="cup-pending81"><div class="panel-head"><h2>Spieltag ${state.round+1} · Liga abgeschlossen</h2><div class="topbar-right"><span class="competition-indicator">POKAL</span>${helpButton()}${newsBell()}</div></div>${showNotice()}<section class="panel"><h3>Ergebnis der Liga</h3>${matchup(last)}</section><section class="panel cup-accent"><h2>${esc(name)}</h2>${matchup(g)}<p>Deine Mannschaft wurde nach dem Ligaspiel auf einsatzbereite Spieler aktualisiert. Der Spieltag wird nach dem Pokal abgeschlossen.</p><div class="actions"><button class="primary cup-button" data-live="start" ${E.preparation(state).limited?"disabled":""}>Pokal-Live-Spiel starten →</button><button class="secondary" data-live="cup-quick">Pokal direkt simulieren</button></div></section>${planPanel()}</main>`;
 }
 
 function glyph90(path){
@@ -1175,7 +1215,7 @@ function mobile90(){
   ];
   const current=page==="profile"?"squad":tabs.some(t=>t[0]===page)?page:"more";
   return `<div class="dock90" role="navigation" aria-label="Schnellzugriff">${tabs.map(([id,label,path])=>`<button ${id==="more"?'data-menu="open" aria-haspopup="dialog"':'data-page="'+id+'"'} ${current===id?'aria-current="page"':""}>${glyph90(path)}${label}</button>`).join("")}</div>
-  <dialog id="menu90" aria-label="Alle Bereiche"><div class="panel-head"><h2>Alle Bereiche</h2><button data-menu="close" aria-label="Schließen">✕</button></div><div class="areas90">${nav.map(([key,label])=>`<button data-page="${key}" class="${page===key?"selected90":""}">${label}</button>`).join("")}</div><button data-action="home">Hauptmenü & Spielstand</button></dialog>`;
+  <dialog id="menu90" aria-label="Alle Bereiche"><div class="panel-head"><h2>Alle Bereiche</h2><button data-menu="close" aria-label="Schließen">✕</button></div><div class="areas90">${nav.map(([key,label])=>`<button data-page="${key}" class="${page===key?"selected90":""}">${label}</button>`).join("")}</div><button data-help="index-open">Tutorial &amp; Spielhilfe</button><button data-action="home">Hauptmenü & Spielstand</button></dialog>`;
 }
 function connection90(){
   return `<span role="status" class="offline90">${offlineReady?"✓ Offline bereit":offlineText90}</span>`;
@@ -1199,7 +1239,7 @@ async function check90(){
       reg.active.postMessage("check90",[channel.port2]);
     });
     if(seq!==checkSeq90)return;
-    if(result==="1.0-rc2")update90("✓ Offline bereit",true);
+    if(result==="1.0-rc2.1")update90("✓ Offline bereit",true);
     else update90("Offline-Speicher unvollständig · online neu öffnen");
   }catch{if(seq===checkSeq90)update90("Offline-Start ungeprüft · online neu öffnen")}
 }

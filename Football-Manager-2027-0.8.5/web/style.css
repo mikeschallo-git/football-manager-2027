@@ -775,3 +775,39 @@ html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 @media(max-width:355px){.head2>button:first-child{font-size:14px;gap:6px}.head2 .shield2{width:28px}.prep2{padding:12px}.task2 i{width:29px;height:32px}.task2 button:last-child{padding:0 7px}.task2 small,.health2 button{font-size:11px}.sides2 b{font-size:12px}.quick2{gap:4px}.play2 button{font-size:12px}}
 
 .edition-link{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;padding:12px;border-radius:12px;min-height:44px;font-weight:650}
+
+/* RC2.1 • On-demand Trainerhandbuch */
+.help-trigger{display:inline-grid!important;place-items:center;min-width:40px;min-height:40px;padding:0!important;border-radius:50%!important;border:1px solid #6c877b!important;background:#213934!important;color:#d9f7a3!important;font:bold 20px/1 system-ui,sans-serif;flex:0 0 40px;cursor:pointer}
+.head2 .help-trigger{background:#fff!important;color:#193e30!important;border-color:#e1e6de!important}
+.help-extra{max-width:1160px;margin:12px auto 0;padding-inline:16px;display:flex;justify-content:flex-end}
+.tutorial-launch{display:flex;align-items:center;justify-content:center;gap:8px}.tutorial-launch span{border:1px solid currentColor;border-radius:50%;width:21px;height:21px;display:grid;place-items:center;font-weight:800}
+.help-screen{min-height:100vh;min-height:100dvh;background:#0f201e;color:#edf6ed;padding:calc(16px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow-wrap:anywhere}
+.help-wrap{width:100%;max-width:800px;margin:0 auto}
+.help-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.help-head h1{font-size:clamp(28px,6vw,42px);line-height:1.12;margin:3px 0 0;color:#f5fbf4;letter-spacing:-.8px}
+.help-kicker{display:block;color:#a6c4b5;font-size:11px;font-weight:800;letter-spacing:.105em;text-transform:uppercase}
+.help-close,.help-back,.help-pager button,.help-return{min-height:44px;background:#213a34;border:1px solid #3b574e;color:#e3f1e8;border-radius:12px;padding:10px 15px;font-weight:700;font-size:14px;cursor:pointer}
+.help-close{width:44px;padding:0;font-size:20px;flex-shrink:0}
+.help-hero{padding:24px;background:linear-gradient(135deg,#305939,#163d31);border:1px solid #597c55;border-radius:22px;margin-bottom:24px}
+.help-hero>span{font-size:11px;letter-spacing:.11em;color:#d4f29a;font-weight:800}
+.help-hero h2,.help-detail h2{color:#f5fbf4;font-size:clamp(24px,6vw,32px);line-height:1.14;margin:9px 0 10px;letter-spacing:-.55px}
+.help-hero p,.help-desc,.help-tip p,.help-empty{color:#c3d9cd;font-size:15px;line-height:1.6;margin:0 0 16px}
+.help-primary{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:11px 16px;border:1px solid #caf665!important;border-radius:11px!important;color:#1b3325!important;background:#caf665!important;font-weight:800!important;font-size:14px;cursor:pointer}
+.help-search{display:grid;gap:7px;margin:14px 0 22px;color:#c5dcd0;font-size:13px;font-weight:700}
+.help-search input{width:100%;min-height:48px;padding:11px 13px;border:1px solid #4b6a60;border-radius:12px;background:#19342d;color:#eef6ef;font-size:16px;box-sizing:border-box}
+.help-search input::placeholder{color:#a1b6ab}
+.help-group{margin:0 0 22px}.help-group h2{font-size:17px;margin:0 0 9px;color:#d6e8dc}
+.help-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.help-card{width:100%;min-height:78px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;background:#1a332e;color:#ebf4eb;border:1px solid #36554b;border-radius:14px;font-size:15px;cursor:pointer}
+.help-card span{display:grid;gap:6px;min-width:0}.help-card small{color:#afcabc;font-size:13px;line-height:1.4;font-weight:400}.help-card b{color:#caf665;font-size:24px}
+.help-back{margin-bottom:20px}.help-detail>.help-kicker{color:#a6caac}
+.help-steps{display:grid;gap:12px;padding:0;margin:20px 0;list-style:none;counter-reset:help-step}
+.help-steps li{counter-increment:help-step;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;gap:12px;background:#1b342e;border:1px solid #3a554b;border-radius:15px;padding:16px}
+.help-steps li:before{content:counter(help-step);width:32px;height:32px;display:grid;place-items:center;border-radius:12px;background:#37543a;color:#d9f6a0;font-weight:850;font-size:16px}
+.help-steps h3{margin:2px 0 6px;color:#f0f7ef;font-size:17px;line-height:1.25}.help-steps p{margin:0;color:#c9dbd1;line-height:1.65;font-size:15px}
+.help-tip{border:1px solid #526c3c;background:#273a29;border-radius:15px;padding:15px}.help-tip strong{color:#d9f6a0;font-size:15px}.help-tip p{margin:6px 0 0}
+.help-pager{display:flex;justify-content:space-between;gap:10px;margin:19px 0}.help-return{display:block;margin:22px auto 0;width:100%;max-width:340px}
+.help-footer{text-align:center;color:#a5bfb1;font-size:12px;margin:15px 0 0}
+.help-screen button:focus-visible,.help-screen input:focus-visible,.help-trigger:focus-visible{outline:3px solid #caf665;outline-offset:3px}
+@media(max-width:355px){.head2 .help-trigger{min-width:34px;min-height:36px;flex-basis:34px}.head2{gap:4px}.help-hero{padding:18px}.help-steps li{padding:12px;gap:9px;grid-template-columns:28px minmax(0,1fr)}.help-steps li:before{width:27px;height:27px}}
+@media(max-width:450px){.welcome-header{gap:7px;flex-wrap:wrap}.welcome-header>div{flex:1;min-width:110px}.welcome-header>button:last-child{margin-left:0}.welcome-header .help-trigger{min-width:36px;flex-basis:36px}.topbar-right{gap:6px}}
