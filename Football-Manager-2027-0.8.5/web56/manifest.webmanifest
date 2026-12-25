@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "Football Manager 2027 – 56 Vereine",
+  "short_name": "FM 2027 56",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b101c",
+  "theme_color": "#0b101c",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "description": "Offline-Fußballmanager mit 56 fiktiven Vereinen und privatem Datenimport."
+}

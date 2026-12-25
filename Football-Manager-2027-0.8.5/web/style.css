@@ -739,3 +739,5 @@ html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 #app .game-focus:has(.live-open)>button{min-height:48px;margin-top:12px;padding:8px;font-size:13px;line-height:1.25}
 .game-focus:has(.live-open)>button span{display:none}
 }
+
+.edition-link{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;padding:12px;border-radius:12px;min-height:44px;font-weight:650}

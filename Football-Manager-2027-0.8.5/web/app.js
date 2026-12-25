@@ -310,7 +310,7 @@ function launchScreen(){
         ${state?'<button class="launch-primary" data-action="continue">Karriere fortsetzen <span>→</span></button>':''}
         <button class="${state?'launch-secondary':'launch-primary'}" data-action="new-career">Neue Karriere <span>→</span></button>
         ${state?'<button class="launch-secondary" data-action="export">Spielstand exportieren</button>':''}
-        <button class="launch-secondary" data-action="import">Spielstand importieren</button><button class="launch-secondary" data-db="open">Datenbank-Editor</button>
+        <button class="launch-secondary" data-action="import">Spielstand importieren</button><button class="launch-secondary" data-db="open">Datenbank-Editor</button><a class="launch-secondary edition-link" href="../web56/">56-Vereine-Modus (separate Karriere)</a>
       </div>
       <p class="launch-local">${connection90()}</p>
     </div>

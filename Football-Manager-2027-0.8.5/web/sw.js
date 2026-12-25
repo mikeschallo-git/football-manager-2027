@@ -1,4 +1,4 @@
-const CACHE = "flutlicht-v0.9.0";
+const CACHE = "flutlicht-v0.9.0-r2";
 const FILES = ["./","./index.html","./style.css","./manager.js","./engine.js","./app.js","./manifest.webmanifest","./cover.webp","./private-collectibles.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png","./FM27.ico"];
 self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url=>new Request(url,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("flutlicht-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
