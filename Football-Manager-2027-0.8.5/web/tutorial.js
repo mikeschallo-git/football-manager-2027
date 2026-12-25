@@ -108,7 +108,7 @@ const chapters=[
  ["Automatisch","Die aktive Karriere wird nach Spielentscheidungen lokal gespeichert. Im Hauptmenü unter Spielstände oder Zentrale → Speicher findest du drei manuelle Plätze und zwei wechselnde Wochenkopien."],
  ["Export","Exportiere deinen aktiven Spielstand als JSON im Hauptmenü. Bewahre ihn privat in Dateien auf. Beim Importieren oder Laden wird die aktive Karriere nach Bestätigung ersetzt; sichere daher vorher den aktuellen Stand."],
  ["Offline","Öffne die App einmal mit Internetverbindung bis Offline bereit erscheint. Danach funktioniert das Spiel auch ohne Internet. Bei einem Update die bestehende App online schließen und erneut öffnen, bis die neue Version offline bereit ist."],
- ["Wichtig","Lösche weder Websitedaten noch das App-Symbol, um ein Update zu erzwingen. Lokale Spielstände können sonst verlorengehen. Separate Browser und der 54-/56-Vereine-Modus haben getrennte Speicherplätze."]
+ ["Wichtig","Lösche weder Websitedaten noch das App-Symbol, um ein Update zu erzwingen. Lokale Spielstände können sonst verlorengehen. Im Hauptmenü unter Spielstände wechselst du zwischen Speicherbereich A und B. B enthält die früher separat gestartete 56er-Karriere. Jeder Browser speichert lokal."]
  ],tip:"Regelmäßig als JSON exportieren, besonders vor einem Update oder Gerätewechsel."},
  {id:"database",group:"Daten & Offline",title:"Datenbank-Editor & eigene Kader",desc:"Eigene Vereinsdaten privat importieren und verwenden.",steps:[
  ["Editor öffnen","Wähle im Hauptmenü Datenbank-Editor. Dort kannst du ein vorhandenes JSON-Datenpaket laden oder eine Vorlage bearbeiten."],

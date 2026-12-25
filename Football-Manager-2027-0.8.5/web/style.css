@@ -811,3 +811,37 @@ html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .help-screen button:focus-visible,.help-screen input:focus-visible,.help-trigger:focus-visible{outline:3px solid #caf665;outline-offset:3px}
 @media(max-width:355px){.head2 .help-trigger{min-width:34px;min-height:36px;flex-basis:34px}.head2{gap:4px}.help-hero{padding:18px}.help-steps li{padding:12px;gap:9px;grid-template-columns:28px minmax(0,1fr)}.help-steps li:before{width:27px;height:27px}}
 @media(max-width:450px){.welcome-header{gap:7px;flex-wrap:wrap}.welcome-header>div{flex:1;min-width:110px}.welcome-header>button:last-child{margin-left:0}.welcome-header .help-trigger{min-width:36px;flex-basis:36px}.topbar-right{gap:6px}}
+
+/* RC3 • Hauptmenü und freiwillige Einführung */
+.start3{background:linear-gradient(180deg,#061717ad 0%,#06191844 25%,#071d1c 64%),url("arena.webp") center top/auto max(64svh,440px) no-repeat,#071d1c;color:white;min-height:100dvh;padding:0 16px;isolation:isolate}
+.wrap3{max-width:1070px;margin:auto;display:flex;flex-direction:column;min-height:100svh}
+.start3 header,.start3 header>span:first-child,.start3 footer,.career3,.files3,.start3 button,.intro3 button{display:flex;align-items:center}
+.start3 header,.start3 footer{justify-content:space-between}
+.start3 header{min-height:67px;gap:12px;padding:8px 0}
+.start3 header>span:first-child{font-size:20px;letter-spacing:-.7px;font-style:italic;font-weight:950;white-space:nowrap}
+.start3 header b,.hero3 em{color:#caff61}.start3 .fm-mark{width:34px;height:34px;border-radius:10px;margin-right:8px}
+.start3 .offline90{font-size:11px;text-align:right;padding:8px 11px;background:#0d2824c9;border:1px solid #ffffff36;border-radius:18px;color:#dcffb1}
+.grid3{margin:auto 0}.hero3{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:204px;padding:18px 4px 26px;gap:5px}
+.hero3 h1{font-size:clamp(29px,9vw,54px);font-weight:1000;font-style:italic;line-height:.91;letter-spacing:-.055em;margin:0;text-shadow:0 3px 12px #061a1ace}
+.hero3 em{font-size:1.55em;letter-spacing:-.06em;display:inline-block;margin-top:4px}
+.hero3 img{height:auto;width:32%;max-width:155px;border-radius:5px;transform:perspective(720px) rotateY(-16deg) rotate(6deg);box-shadow:-4px 1px 0 #829199,-7px 2px 0 #203b43,-14px 15px 26px #0009;border:1px solid #eee;margin-right:9px}
+.menu3,.intro3{background:#f6f7f1;border-radius:26px;color:#122b26;box-shadow:0 18px 52px #0003}
+.menu3{padding:18px 16px 9px}.menu3 h2,.intro3 h2{color:#122b26;letter-spacing:-.045em;line-height:1.1;font-size:23px;margin:2px 0 18px;font-weight:850}
+.career3{gap:13px;margin:0 0 16px}.career3 .shield2{width:48px;flex-shrink:0}.career3 small,.introBody3 small{font-size:10px;font-weight:800;letter-spacing:.13em;color:#44665b}.career3 strong{display:block;font-size:21px;letter-spacing:-.75px;overflow-wrap:anywhere;line-height:1.2;margin:3px 0}.career3 span{color:#47635a;font-size:13px}
+.menu3 button,.intro3 button{width:100%;border:0;background:white;justify-content:space-between;min-height:49px;gap:8px;padding:0 15px;border-radius:14px;color:#122b26;font-size:15px;font-weight:700}
+.start3 button:hover,.intro3 button:hover{filter:brightness(.94)}
+.menu3 .go3,.intro3 .go3{background:#c2f758;min-height:54px;font-weight:800;font-size:16px}
+.menu3 .new3{background:#173830;color:white;margin-top:9px}
+.menu3 .tools3{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.tools3 button{flex-direction:column;justify-content:center;min-height:74px;padding:7px 3px;font-size:13px;border:1px solid #dfe7df}
+.menu3 .guide3{font-size:14px;justify-content:start;background:#e6eee6}.menu3 .guide3 svg:last-child{margin-left:auto;width:18px}
+.files3{justify-content:center;margin-top:5px;gap:6px}.menu3 .files3 button{color:#38544b;font-size:12px;font-weight:600;justify-content:center;min-height:44px;background:transparent;padding:0}
+.start3 footer{margin-top:auto;min-height:55px;letter-spacing:.13em;font-size:10px;font-weight:700;color:#bed3cb}
+.intro3{width:min(380px,calc(100vw - 32px));margin:auto;border:0;padding:0;max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+.intro3::backdrop{background:#031512bf;backdrop-filter:blur(7px)}
+.introArt3{height:clamp(80px,16vh,146px);background:linear-gradient(#00191c11,#001813a1),url("arena.webp") center 60%/cover;display:grid;place-items:center}
+.introArt3 svg{color:#caff69;width:58px;height:58px;padding:12px;border-radius:17px;background:#0e2826e8;border:1px solid #a6d59955;transform:rotate(-5deg)}
+.introBody3{padding:22px;text-align:center}.introBody3 h2{font-size:26px;margin:8px 0 12px;text-wrap:balance}.introBody3 p{font-size:14px;line-height:1.48;color:#476159;margin:0 0 20px;text-wrap:pretty}.introBody3 .skip3{margin-top:9px;justify-content:center}.introBody3 .fine3{font-size:12px;margin:14px 0 0}
+.intro3 button:focus-visible,.menu3 button:focus-visible{outline:3px solid #25735f;outline-offset:2px}
+@media(min-width:850px){.start3{background-size:cover,cover;padding:0 5vw}.grid3{display:grid;grid-template-columns:1.35fr 1fr;gap:5vw;align-items:center}.hero3 h1{font-size:clamp(40px,4.7vw,65px)}.hero3 img{max-width:200px}.menu3{padding:25px 22px 14px}.start3 header{min-height:90px}}
+@media(max-width:365px),(max-height:740px){.start3 header{min-height:52px}.hero3{min-height:140px;padding:6px 5px 16px}.hero3 img{max-width:87px}.menu3{padding:14px 12px 5px}.tools3 button{min-height:61px;font-size:12px}.menu3 h2{font-size:20px}.menu3 .files3 button{font-size:11px}.start3 footer{min-height:43px}.introBody3{padding:18px}}
