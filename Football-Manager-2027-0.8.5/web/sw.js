@@ -1,4 +1,4 @@
-const CACHE = "flutlicht-v0.9.0-r2";
+const CACHE = "flutlicht-v1.0-rc1";
 const FILES = ["./","./index.html","./style.css","./manager.js","./engine.js","./app.js","./manifest.webmanifest","./cover.webp","./private-collectibles.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png","./FM27.ico"];
 self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url=>new Request(url,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("flutlicht-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
@@ -23,6 +23,6 @@ self.addEventListener("message",event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
     const all=await Promise.all(FILES.map(url=>cache.match(url)));
-    event.ports[0].postMessage(all.every(r=>r?.ok)?"0.9.0":"missing");
+    event.ports[0].postMessage(all.every(r=>r?.ok)?"1.0-rc1":"missing");
   })());
 });
