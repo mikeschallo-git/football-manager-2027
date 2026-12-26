@@ -3,6 +3,7 @@
 "use strict";
 const chapters=[
  {id:"start",group:"Einstieg",title:"Deine erste Karriere",desc:"Vom Hauptmenü bis zum ersten Spieltag.",steps:[
+ ["Tutorial","Die Frage erscheint nur nach dem Start einer neuen Karriere. Über das Fragezeichen und das Hauptmenü öffnest du die Spielhilfe jederzeit."],
  ["Verein wählen","Im Hauptmenü auf Neue Karriere tippen. Wähle eine Liga, deinen Verein und den Schwierigkeitsgrad. Schwierigkeitsgrad und Startkader bestimmen, wie anspruchsvoll der Einstieg wird."],
  ["Optional eigene Daten","Wenn du ein Datenpaket hast, importiere es zuerst im Datenbank-Editor und aktiviere es bei der Vereinswahl. Es gilt für die neue Karriere; laufende Karrieren bleiben unverändert."],
  ["Erste Woche","Öffne Übersicht, prüfe Startelf und Taktik, bestätige die elf einsatzbereiten Spieler und führe das Mannschaftstraining durch. Erst danach lohnt sich der erste Spieltag."],
@@ -22,7 +23,7 @@ const chapters=[
  ],tip:"Plane nicht nur die elf Starter, sondern auch Ersatz für jede wichtige Position."},
  {id:"tactics",group:"Mannschaft",title:"Taktik, Formation & Startelf",desc:"Aus der Mannschaft einen Matchplan machen.",steps:[
  ["Formation","Wähle ein System wie 4-4-2 oder passe die Formation an. Besetze alle Positionsgruppen mit geeigneten verfügbaren Spielern. Du kannst die Startelf auch automatisch aufstellen."],
- ["Positionsbrett","Ziehe Spieler auf dem Brett oder tippe einen Spieler und danach seine neue Position an. Die Mannschaft greift auf dem Brett nach rechts an."],
+ ["Positionsbrett","Unter Feld greifst du nach oben an. Tippe auf einen Spieler für Ersatzoptionen. Ziehe ihn oder tippe anschließend auf eine freie Stelle. Unter Kader kannst du die Elf auch als Liste bearbeiten. Im Live-Spiel greifst du auf dem Positionsbrett nach rechts an."],
  ["Matchplan","Definiere Ausrichtung sowie Pressing, Abwehrlinie, Spielbreite, Tempo, Aufbau und Zweikämpfe. Die Gegneranalyse zeigt Stärken, Schwächen und eine Empfehlung, die du übernehmen kannst."],
  ["Live-Regeln","Lege Regeln für Führung oder Rückstand fest. Speichere eigene Spielpläne für später; Formation und Startelf bleiben beim Laden eines Plans erhalten."],
  ["Bestätigen","Prüfe deine fertige Aufstellung erneut. Eine gültige Startelf ist Voraussetzung für die Spielvorbereitung."]
@@ -60,13 +61,13 @@ const chapters=[
  ["International","Die Karte in Zentrale → Scouting zeigt die internationalen Gastvereine. Wähle einen Verein, um Spieler und mögliche Kandidaten zu sehen."]
  ],tip:"Scoute besonders junge Spieler, bevor du größere Ablösen investierst."},
  {id:"hub",group:"Vereinsalltag",title:"Zentrale, Suche & Nachrichten",desc:"Alles Wichtige für deinen Manager-Alltag.",steps:[
- ["Zentrale","Öffne Zentrale aus der Übersicht oder über Mehr. Die Reiter sind Heute, Kalender, Kabine, FanZone, Suche, Scouting, Trainer, Finanzen, Saison und Speicher."],
+ ["Zentrale","Öffne Zentrale aus der Übersicht oder über Mehr. Die Reiter sind Heute, Kalender, Messenger, FanZone, Suche, Scouting, Trainer, Finanzen, Saison und Speicher."],
  ["Heute","Sieh Gegneranalyse, Form, Favoriten und Schlagzeilen. Die Gegnerempfehlung lässt sich in den Matchplan übernehmen."],
  ["Suche","Suche Spieler, Vereine über ihre Kader oder Menüpunkte. Tippe auf Treffer, um zum passenden Bereich zu gelangen."],
  ["Glocke","Die Nachrichten informieren über Vereine, Kader, Transfers und private Ereignisse. Tippe auf eine Meldung, um sie zu lesen oder den passenden Bereich zu öffnen."]
  ],tip:"Die Zentrale ergänzt die klassischen Fachbereiche. Du musst nicht für jede Kleinigkeit durch alle Menüs gehen."},
  {id:"kabine",group:"Vereinsalltag",title:"Kabine, Moral & Führung",desc:"Mit Spielern sprechen und Vertrauen aufbauen.",steps:[
- ["Gespräche","In Zentrale → Kabine kannst du gezielt Spieler ansprechen. Moral, Vertrauen und Persönlichkeit beeinflussen die Reaktion."],
+ ["Gespräche","In Mehr → Messenger kannst du gezielt Spieler ansprechen. Achte auf die Fitness und entscheide zwischen Erholung und Zuspruch. Nach der Ligapartie erfährst du im Chat, wie der Spieler auf eine Einsatzzusage reagiert."],
  ["Führungsspieler","Unter Mannschaft findest du die Kabinenhierarchie. Der Kapitän und Führungsspieler können die Stimmung anderer Spieler beeinflussen. Lege den Kapitän unter Taktik fest."],
  ["Einsatzversprechen","Du kannst bis zu drei Einsätze zusagen. Halte Versprechen ein; unerfüllte Zusagen können Vertrauen kosten."]
  ],tip:"Versprich nur einen Einsatz, den du auch wirklich einplanen kannst."},
@@ -94,7 +95,7 @@ const chapters=[
  ["Challenge","Wähle vor dem ersten Spieltag eine Saisonaufgabe. Erfüllte Challenges bringen zusätzliche XP."]
  ],tip:"Ein Wechsel ist eine Karriereentscheidung. Prüfe zuerst, ob der neue Verein zu deinen Zielen passt."},
  {id:"private",group:"Verein & Karriere",title:"Privatleben, Vertrag & Finanzen",desc:"Das Leben neben dem Spielfeld – ohne Spoiler.",steps:[
- ["Privatkonto","Dein Manager erhält Gehalt. Unter Privatleben siehst du Vertrag, Vermögen und freie Zeit. Du kannst dein Gehalt verhandeln; ein Angebot gilt erst nach Annahme."],
+ ["Privatkonto","Unter Privatleben → Konto kannst du die letzten 36 Buchungen nach Eingängen oder Ausgaben filtern. Tippe auf Depot für deine Anlagen oder auf Gehalt für den Vertrag. Du kannst dein Gehalt verhandeln; ein Angebot gilt erst nach Annahme."],
  ["Besitz","Käufe und Verkäufe wirken sich auf dein Privatkonto aus. Neue Möglichkeiten werden nach und nach entdeckt. Die Spielhilfe verrät bewusst keine späteren Freischaltungen."],
  ["Beziehung und Familie","Plane gemeinsame Zeit ein. Die verfügbaren Zeitpunkte pro Spieltag sind begrenzt, und deine Entscheidungen wirken sich auf die Beziehung aus."],
  ["Depot","Zentrale → Finanzen enthält Anlagen mit schwankenden Kursen und regelmäßigen Ausschüttungen. Gewinne sind nicht garantiert; investiere bewusst."]

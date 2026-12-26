@@ -1063,7 +1063,7 @@
       t.squad=regularSquad(t);
       t.squad.forEach(p=>{
         p.age++;p.apps=p.goals=0;p.fitness=100;p.morale=75;p.injury=null;p.suspension=p.yellowCards=p.redCards=p.yellowProgress=0;
-        if(p.age>36 || p.until<s.season){if(t.id===s.clubId)addNews(s,"Abgang",p.name+" verlässt den Verein. Ein Nachwuchsspieler rückt nach.");delete p.trend;delete p.trust;p.id="J"+s.season+"-"+t.id+"-"+t.squad.indexOf(p);p.age=randomInt(18,21);p.name=FIRST[randomInt(0,FIRST.length-1)]+" "+LAST[randomInt(0,LAST.length-1)];p.rating=clamp(t.strength+randomInt(-10,1),42,85);p.potential=clamp(p.rating+randomInt(5,15),p.rating,96);p.until=s.season+2;p.wage=wage(p);p.attributes=generateAttributes(p);p.role=null;p.affinity={};p.retraining=null;initRole(p,t.squad.indexOf(p));p.trainingFocus="team";}
+        if(p.age>36 || p.until<s.season){if(t.id===s.clubId)addNews(s,"Abgang",p.name+" verlässt den Verein. Ein Nachwuchsspieler rückt nach.");delete p.trend;delete p.lastChat;delete p.reply;delete p.trust;p.id="J"+s.season+"-"+t.id+"-"+t.squad.indexOf(p);p.age=randomInt(18,21);p.name=FIRST[randomInt(0,FIRST.length-1)]+" "+LAST[randomInt(0,LAST.length-1)];p.rating=clamp(t.strength+randomInt(-10,1),42,85);p.potential=clamp(p.rating+randomInt(5,15),p.rating,96);p.until=s.season+2;p.wage=wage(p);p.attributes=generateAttributes(p);p.role=null;p.affinity={};p.retraining=null;initRole(p,t.squad.indexOf(p));p.trainingFocus="team";}
         else if(p.age<26&&p.rating<p.potential){const keys=Object.keys(WEIGHTS[p.pos]);for(const key of keys)if(Math.random()<.55)increaseAttribute(p,key);}
         else if(p.age>32&&p.rating>42)shiftRating(p,-1);
       });
@@ -1839,6 +1839,11 @@
     }
     return true;
   }
+  function chatLine(s,p,text,mine=false,read=true){
+    const x=plus(s);x.chats??=[];
+    x.chats.push({club:s.clubId,id:p.id,season:s.season,round:s.round,text,mine,read});
+    x.chats=x.chats.slice(-240);
+  }
   function plus(s){
     return s.plus??={xp:0,skill:[0,0,0],layout:{},rules:[true,false],goals:[],feed:[],bookmarks:[],responses:[],form:[],records:[],hold:[0,0,0],challenge:0,likes:[],promises:[],widgets:[true,true,true],history:[],prices:[25000,120000,1000000],alarms:[],notes:[],coach:{},journal:[],family:[],filters:[]};
   }
@@ -1849,6 +1854,7 @@
     return Array.isArray(f.stat)&&f.stat.length===2&&f.stat.every(a=>a&&["ok","passes","ball","shots","xg"].every(k=>Number.isFinite(a[k])))&&Array.isArray(f.names)&&clip(f.last)&&Array.isArray(f.clips)&&f.clips.length<=90&&f.clips.every(clip);
   }
   function validPlus(x){
+    if(x.chats!==undefined&&(!Array.isArray(x.chats)||x.chats.length>240||!x.chats.every(m=>m&&typeof m.id==="string"&&typeof m.text==="string"&&m.text.length<=500&&typeof m.mine==="boolean"&&typeof m.read==="boolean"&&[m.club,m.season,m.round].every(Number.isInteger))))return false;
     if(!validFilm(x.replay)||!x.coach||!Object.values(x.coach).every(c=>c&&TACTICS.includes(c.tactic))||![0,1,2,3].includes(x.challenge))return false;
     if(x.offer&&(!Number.isSafeInteger(x.offer.price)||x.offer.price<0||![1,2,3,4].includes(x.offer.term)))return false;
     if(!["feed","form","promises","records","history","filters"].every(k=>Array.isArray(x[k])&&x[k].every(a=>a&&typeof a==="object")))return false;
@@ -1873,7 +1879,8 @@
     for(const a of x.promises){
       const p=t.squad.find(p=>p.id===a.id);if(!p)continue;
       const ok=p.apps>a.apps;p.morale=clamp(p.morale+(ok?8:-12),0,100);
-      pushStory(s,p.name,ok?"Danke für meinen Einsatz.":"Du hattest mir Spielzeit versprochen.");
+      const response=ok?"Danke für meinen Einsatz.":"Du hattest mir Spielzeit versprochen.";
+      pushStory(s,p.name,response);chatLine(s,p,response,false,false);
       p.trust=clamp((p.trust??50)+(ok?10:-20),0,100);
       if(ok)x.xp+=10;
       M.notify(s,"kader",p.name+" · "+(ok?"Zusage gehalten":"Enttäuschung"),"Vertrauen "+p.trust+" % · Moral "+p.morale,{page:"squad",playerId:p.id});
@@ -1988,6 +1995,6 @@
     }
   }
 
-  const engine={configure,plus,proposal,invest,field,personality,influence,hierarchy,STRATEGIES,useStrategy,referee,analysis85,off85,sent85,PLAN,TALKS,SPEECH,changePlan,tacticalEffect,motivate,teamTalk,liveFormation,MENTORS,mentorLevel,chooseMentor,mentorSession,mentorReady,STAFF,staffLevel,staffData,hireStaff,fireStaff,scoutDuration,scoutCost,academyUpgrade,promoteYouth,releaseYouth,setYouthFocus,pendingTrophy,dismissTrophy,createDatabase,validDatabase,applyDatabase,stageCup,pendingCupGame,liveGame,cupLabel,INBOX_CATEGORIES,unreadCount,readMessage,readAllMessages,checkInboxWarnings,ROLE_DEFS,ROLE_CODES,primaryRole,positionFamiliarity,roleStrength,roleOptions,startRetraining,cancelRetraining,changePrimaryRole,assignedSlots,DIFFICULTIES,setDifficulty,difficultyOf,clubCosts,transferQuote,renewalWage,marketPlayers,matchPlan,matchRates,SUMMER_WEEKS,summerPlan,advanceSummer,Manager:M,officeData,partners,roles,instructions,clubAction,attendance,kickOff,sub,liveStep,confirmLineup,preparation,matchOdds,forecast,careerClock,jobMax,jobRequirement,boardGoal,eligibleJobs,boardStatus,talkBoard,applyJob,declineJob,acceptJob,NATIONS,NATIONAL_REP,countryOf,nationalCandidates,nationalReady,appointNational,resignNational,setNationalFormation,selectNationalPlayer,nationalRefresh,LEAGUES,get DOMESTIC(){return DOMESTIC},CUP_RULES,initialDivision,leagueName,divisionGames,cupMatches,ownCupMatches,seasonSummary,ATTRIBUTES,FIELD_ATTRS,GK_ATTRS,attributeKeys,attrsOf,weightedRating,talent,isAvailable,availability,regularSquad,findPlayer,ensureCoverage,refreshLineup,injure,recordCard,SCOUT_COST,SCOUT_DAYS,SCOUT_SLOTS,scoutReport,scoutJob,startScout,cancelScout,toggleWatch,TRAINING_FOCI,INTENSITIES,CAMPS,setTrainingPlan,setPlayerTraining,runCamp,formationParts,formationLimits,formationRows,fitLineup,setFormation,lineupStats,comparePlayers,upgrade,value,wage,payroll,trade,renew,canSell,CLUBS,FORMATIONS,POSITIONS,TACTICS,newGame,schedule,standings,autoLineup,selectPlayer,validateLineup,train,playRound,nextSeason,nextGame,isSave};
+  const engine={chatLine,configure,plus,proposal,invest,field,personality,influence,hierarchy,STRATEGIES,useStrategy,referee,analysis85,off85,sent85,PLAN,TALKS,SPEECH,changePlan,tacticalEffect,motivate,teamTalk,liveFormation,MENTORS,mentorLevel,chooseMentor,mentorSession,mentorReady,STAFF,staffLevel,staffData,hireStaff,fireStaff,scoutDuration,scoutCost,academyUpgrade,promoteYouth,releaseYouth,setYouthFocus,pendingTrophy,dismissTrophy,createDatabase,validDatabase,applyDatabase,stageCup,pendingCupGame,liveGame,cupLabel,INBOX_CATEGORIES,unreadCount,readMessage,readAllMessages,checkInboxWarnings,ROLE_DEFS,ROLE_CODES,primaryRole,positionFamiliarity,roleStrength,roleOptions,startRetraining,cancelRetraining,changePrimaryRole,assignedSlots,DIFFICULTIES,setDifficulty,difficultyOf,clubCosts,transferQuote,renewalWage,marketPlayers,matchPlan,matchRates,SUMMER_WEEKS,summerPlan,advanceSummer,Manager:M,officeData,partners,roles,instructions,clubAction,attendance,kickOff,sub,liveStep,confirmLineup,preparation,matchOdds,forecast,careerClock,jobMax,jobRequirement,boardGoal,eligibleJobs,boardStatus,talkBoard,applyJob,declineJob,acceptJob,NATIONS,NATIONAL_REP,countryOf,nationalCandidates,nationalReady,appointNational,resignNational,setNationalFormation,selectNationalPlayer,nationalRefresh,LEAGUES,get DOMESTIC(){return DOMESTIC},CUP_RULES,initialDivision,leagueName,divisionGames,cupMatches,ownCupMatches,seasonSummary,ATTRIBUTES,FIELD_ATTRS,GK_ATTRS,attributeKeys,attrsOf,weightedRating,talent,isAvailable,availability,regularSquad,findPlayer,ensureCoverage,refreshLineup,injure,recordCard,SCOUT_COST,SCOUT_DAYS,SCOUT_SLOTS,scoutReport,scoutJob,startScout,cancelScout,toggleWatch,TRAINING_FOCI,INTENSITIES,CAMPS,setTrainingPlan,setPlayerTraining,runCamp,formationParts,formationLimits,formationRows,fitLineup,setFormation,lineupStats,comparePlayers,upgrade,value,wage,payroll,trade,renew,canSell,CLUBS,FORMATIONS,POSITIONS,TACTICS,newGame,schedule,standings,autoLineup,selectPlayer,validateLineup,train,playRound,nextSeason,nextGame,isSave};
   if(typeof module!=="undefined"&&module.exports)module.exports=engine;else root.Engine=engine;
 })(typeof globalThis!=="undefined"?globalThis:this);

@@ -934,3 +934,90 @@ html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .zone4 .comparison-card{scroll-margin-bottom:110px}
 .zone4 .reason4,.zone4 .transfer4{line-height:1.55}
 @media(min-width:861px){.cards4:has(.comparison-card) .listing4:has([aria-expanded=true]){grid-column:1/-1;max-width:550px;width:100%;margin-inline:auto}}
+/* RC5 */
+:is(.chat5,.bank5,.tactics5){--ink:#11392e;--mint:#caf665;color:var(--ink);max-width:980px;margin:auto;padding-bottom:24px}
+.chat5{max-width:700px}
+.title5,.gamebar5,.account5 header,.account5 footer,.trust5,.select5,.confirm5{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.title5{margin:18px 0}
+.title5 h1{font-size:clamp(21px,5.6vw,32px);letter-spacing:-.04em;margin:0;color:inherit}
+.title5 span,.unread5{font-size:12px;background:#d9ebd9;padding:6px 10px;border-radius:20px;text-align:center}
+.switch5{display:flex;background:#e1e7de;padding:4px;border-radius:16px;margin:12px 0;gap:2px}
+.switch5 button,.nav5 button{font-size:clamp(11px,3vw,14px);background:none;color:#355448;flex:1;padding:5px 2px;box-shadow:none;border:0;border-radius:13px;min-height:40px}
+.switch5 button[aria-pressed=true],.nav5 button.selected,.confirm5 button:last-child,.select5 button{background:#124839;color:white}
+.nav5 button{padding:6px 12px;flex:none}
+.tactics5 [hidden]{display:none!important}
+.select5,.confirm5{margin:12px 0;align-items:end}
+.select5 label{font-size:12px;color:#51655c;flex:1}
+.select5 select,.confirm5 button:first-child,.subs5 button:not(.player-link),.answers5 button,.bubble5 button{background:#e2eddf;color:#194834;border:none}
+.select5 select{width:100%;margin-top:5px}
+.select5 button,.confirm5 button,.select5 select{font-size:13px;min-height:46px;padding:8px;border-radius:13px}
+.confirm5 button{flex:1}
+.grass5{background:#08382f;color:white;border-radius:20px;padding:10px;box-shadow:0 6px 18px #10352c17}
+.grass5,.subs5,.select5,.confirm5{max-width:590px;margin:12px auto}
+.gamebar5{font-size:13px;padding:0 5px}
+.gamebar5 span{color:var(--mint)}
+.gamebar5 button{font-size:12px;background:#205246;color:white;padding:6px 10px;min-height:36px}
+.boardRC.field5{height:max(410px,calc(var(--lines)*102px));background:repeating-linear-gradient(#176046 0 10%,#19694d 10% 20%);border-color:#ffffff75;overflow:visible}
+.lines5,.lines5:before,.lines5:after,.lines5 i{position:absolute;pointer-events:none}
+.lines5{inset:0;background:linear-gradient(transparent 49.8%,#ffffff66 50%,transparent 50.2%)}
+.lines5:before,.lines5:after{content:"";width:48%;height:15%;border:1px solid #fff6;left:26%;top:-1px}
+.lines5:after{top:auto;bottom:-1px}
+.lines5 i{width:26%;aspect-ratio:1;border:1px solid #fff6;border-radius:50%;left:37%;top:50%;transform:translateY(-50%)}
+.boardRC.field5 button{display:grid;justify-items:center;align-content:center;width:18%;height:auto;background:none;border:none;box-shadow:none;font-size:11px;color:white;text-shadow:0 1px 3px #000;line-height:1.2;user-select:none;-webkit-touch-callout:none;max-width:96px;grid-template-columns:100%}
+.field5 button>*{pointer-events:none}
+.field5 button i{position:relative;font-style:normal}
+.field5 .portrait4{width:36px;height:36px;background:#d6e5d7;border-radius:50%;box-shadow:0 1px 7px #0004}
+.field5 button strong{background:#d5fa91;position:absolute;bottom:0;right:-6px;color:#153628;text-shadow:none;padding:2px 3px;border-radius:5px;font-size:10px}
+.field5 button .warn5{background:#ffb06e}
+.field5 button b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.field5 button small{color:#d8f6df;font-size:10px}
+.field5 .hot .portrait4{outline:3px solid var(--mint)}
+.grass5 p,.chat5>p,.ledger5 p,.trend5 p{margin:8px 4px;font-size:13px;color:#537165;line-height:1.45}
+.grass5 p{color:#c3dfcf}
+.list5,.dialog5,.subs5,.trend5,.ledger5,.bankInfo5 details{background:white;border:1px solid #dae2d9;border-radius:20px;overflow:hidden;padding:14px}
+.list5,.dialog5{padding:0}
+.contact5,.subs5>div,.dialog5 header,.entry5{display:flex;align-items:center;gap:11px;padding:12px;width:100%;border:0;border-bottom:1px solid #e8eee7;background:white;color:var(--ink);border-radius:0;text-align:left;box-shadow:none;font-size:14px}
+.subs5>div{padding:10px 0}
+.contact5 span,.subs5 span,.entry5 span{flex:1;min-width:0}
+.contact5 :is(b,small){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(.chat5,.subs5,.entry5) small{display:block;color:#507064;font-weight:450;font-size:12px;margin-top:3px}
+:is(.chat5,.subs5) .portrait4,.contact5 i,.entry5 i{width:42px;height:42px;border-radius:50%;background:#dfefde;flex:none;display:grid;place-items:center;font-style:normal}
+.chat5 h3,.subs5 h3{margin:18px 0 8px;font-size:15px;color:inherit}
+.dialog5 .back5{padding:6px;background:none;color:inherit}
+.back5 svg{width:22px}
+.trust5{padding:10px 18px;font-size:13px}
+.thread5{background:radial-gradient(#cfded2 1px,transparent 1px) 0 0/14px 14px,#e6efe6;padding:14px;min-height:25vh;max-height:46dvh;overflow-y:auto}
+.bubble5{background:white;margin:8px 0;border-radius:4px 16px 16px;padding:12px;width:fit-content;max-width:85%;font-size:14px;line-height:1.4;box-shadow:0 1px 4px #1232;overflow-wrap:anywhere}
+.bubble5 small{text-align:right;font-size:10px}
+.out5{margin-left:auto;background:#ccf7ac;border-radius:16px 4px 16px 16px}
+.answers5{display:flex;flex-wrap:wrap;gap:6px;padding:12px;align-items:center}
+.answers5 button,.subs5 button,.bubble5 button{font-size:13px;padding:8px}
+.answers5 button:first-child{background:#124839;color:white}
+.account5{border-radius:22px;background:radial-gradient(ellipse at 115% -15%,#87b863 0%,#23614a 35%,#103d34 70%);padding:18px;color:white}
+.account5 header{font-size:11px;letter-spacing:.1em;color:var(--mint)}
+.account5 button{background:#ffffff15;color:white;padding:6px 10px;border:0;font-size:12px}
+.account5>strong{display:block;margin-top:12px;font-size:clamp(23px,6vw,38px);letter-spacing:-.04em;overflow-wrap:anywhere}
+.account5 small{color:#c4dfcd}
+.account5 footer{margin-top:20px;padding-top:12px;border-top:1px solid #ffffff36;font-size:12px}
+.account5 footer b,.totals5 b{display:block;font-size:clamp(12px,3.3vw,16px);margin-top:6px;overflow-wrap:anywhere}
+.bankGrid5,.bankInfo5,.totals5{display:grid;gap:12px;align-items:start;grid-template-columns:minmax(0,1fr)}
+.bankGrid5 h2{color:inherit;font-size:18px;margin:0}
+.bankInfo5 summary{cursor:pointer;font-weight:bold}
+.bankInfo5 details[open] summary{margin-bottom:14px}
+.trend5{--muted:#436657}
+.totals5{grid-template-columns:1fr 1fr;font-size:12px}
+.totals5 span{border-radius:12px;padding:10px;background:#e5f6df}
+.totals5 span+span,.entry5 .debit5{background:#fceade;color:#824126}
+.entry5{font-size:13px;padding:12px 0;gap:7px;overflow-wrap:anywhere}
+.entry5 i{width:28px;height:28px}
+.entry5 strong{max-width:46%}
+@media(min-width:850px){.bankGrid5{grid-template-columns:1.3fr 1fr}.field5 .portrait4{width:43px;height:43px}.boardRC.field5 button{font-size:13px}}
+
+.switch5 button[aria-pressed=false]:hover:not(:disabled),.nav5 button:not(.selected):hover:not(:disabled),.chat5 .contact5:hover:not(:disabled),.dialog5 .back5:hover:not(:disabled),.confirm5 button:first-child:hover:not(:disabled),.subs5 button:hover:not(:disabled),.answers5 button:not(:first-child):hover:not(:disabled),.bubble5 button:hover:not(:disabled){background:#d0e7d5;color:#10392c}
+.tactics5 .formation-editor{background:#172a27;color:var(--text);padding:14px;border-radius:18px}
+.tactics5 .panel+.panel{margin-top:12px}
+.tactics5 .field5 button:hover:not(:disabled){background:transparent}
+.tactics5 .field5 button:hover .portrait4{outline:2px solid #caf665}
+.tactics5 .subs5{scroll-margin-bottom:116px}
+.tactics5 .select5 select{background:#fff;color:#10392c;border:1px solid #c9d7ca}
+.chat5 .list5>p{padding:10px}
