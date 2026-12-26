@@ -15,10 +15,10 @@ const chapters=[
  ["Spiel starten","Simulieren liefert das Ergebnis direkt. Live-Spiel ist bei gültiger Startelf verfügbar, sobald du die Aufstellung bestätigt oder trainiert hast. Beide Vorbereitungsschritte sind dennoch empfehlenswert. Beide Wege führen die Karriere weiter."]
  ],tip:"Vor jedem Spieltag: Startelf prüfen → trainieren → Gegner ansehen → spielen."},
  {id:"squad",group:"Mannschaft",title:"Kader & Spielerakten",desc:"Position, Stärke, Potenzial, Fitness und Moral verstehen.",steps:[
- ["Kader lesen","Unter Kader/Mannschaft siehst du deine Spieler. Stärke beschreibt die aktuelle Qualität, Potenzial die mögliche Entwicklung. Alter, Vertrag, Gehalt und Marktwert helfen bei der Planung."],
+ ["Kader lesen","Suche nach Namen oder Position. Die vier Balken zeigen aktuelle Stärke, Potenzial, Fitness und Moral. Tippe auf den Stern, um einen Favoriten zu markieren. Unter Auswahl findest du auch Startelf, Reserve, Ausfälle und auslaufende Verträge."],
  ["Verfügbarkeit","Verletzte und gesperrte Spieler können nicht regulär eingesetzt werden. Hohe Fitness hilft im Spiel; Moral und Vertrauen zeigen, wie zufrieden ein Spieler ist."],
- ["Spielerakte","Tippe auf einen Namen für Attribute, Positionseignung, Leistung und Verlauf. Junge Spieler können andere Feldpositionen erlernen. Die Hauptposition lässt sich erst nach vollständiger Vertrautheit und bei ausreichender Besetzung der alten Gruppe ändern."],
- ["Verträge","Verlängere rechtzeitig Verträge wichtiger Spieler. Prüfe dabei Gehalt und Laufzeit; der Kader kostet auch ohne Transfers Geld."]
+ ["Spielerakte","Tippe auf das Porträt oder den Namen für Attribute, Positionseignung, Leistung und Verlauf. Junge Spieler können andere Feldpositionen erlernen. Die Hauptposition lässt sich erst nach vollständiger Vertrautheit und bei ausreichender Besetzung der alten Gruppe ändern."],
+ ["Verträge","Öffne Statistik & Vertrag auf der Karte. Unter Transfers → Mein Kader kannst du Verträge verlängern. Prüfe dabei Gehalt und Laufzeit; der Kader kostet auch ohne Transfers Geld."]
  ],tip:"Plane nicht nur die elf Starter, sondern auch Ersatz für jede wichtige Position."},
  {id:"tactics",group:"Mannschaft",title:"Taktik, Formation & Startelf",desc:"Aus der Mannschaft einen Matchplan machen.",steps:[
  ["Formation","Wähle ein System wie 4-4-2 oder passe die Formation an. Besetze alle Positionsgruppen mit geeigneten verfügbaren Spielern. Du kannst die Startelf auch automatisch aufstellen."],
@@ -47,7 +47,8 @@ const chapters=[
  ["56-Vereine-Modus","Die 20er-Liga hat zusätzliche Partien. Diese werden in den Wochen 4, 12, 21 und 29 automatisch berechnet. Die Spielwochenanzeige bleibt bei 34."]
  ],tip:"Kontrolliere sowohl die Liga als auch Pokale, besonders vor wichtigen Partien."},
  {id:"market",group:"Transfers",title:"Transfermarkt & Verhandlungen",desc:"Spieler finden, vergleichen, kaufen und verkaufen.",steps:[
- ["Spieler suchen","Filtere unter Transfers nach Position, Alter, Stärke, Potenzial und Preis. Merke dir Kandidaten und vergleiche sie mit Spielern aus dem eigenen Kader."],
+ ["Spieler suchen","Bezahlbar zeigt mögliche Käufe. Bis 21 begrenzt das Alter. Mit dem Lesezeichen auf einer Karte merkst du den Spieler vor. Unter Filter & Sortierung findest du Position, Stärke, Potenzial, Preis und Vertragsdauer."],
+ ["Vergleichen","Tippe auf Vergleichen und wähle einen eigenen Spieler. Links steht der Kandidat, rechts dein Spieler. Unter Vertrag & Budget siehst du, wie viel Geld nach dem Kauf übrig wäre."],
  ["Verhandeln","Bei verfügbaren Käufen kannst du mit einem Angebot von 85 % einsteigen und gegebenenfalls auf 95 % nachbieten. Eine erzielte Einigung wird erst durch Kaufen abgeschlossen."],
  ["Budget prüfen","Beachte Ablöse, laufendes Gehalt, Vertragsdauer und Kaderplatz. Verkaufe Überschüsse, ohne wichtige Positionen zu entblößen. Ein abgebrochener Transfer kann vorübergehend gesperrt sein."],
  ["Suchalarm","Speichere eine Suche. Mit aktiviertem Alarm meldet die Glocke einen neuen besten Treffer, sobald sich das Angebot verändert."]
