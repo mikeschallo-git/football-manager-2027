@@ -1,4 +1,4 @@
-const CACHE = "flutlicht-v1.0-rc6";
+const CACHE = "flutlicht-v1.0-rc7";
 const FILES = ["./","./index.html","./style.css","./manager.js","./engine.js","./app.js","./tutorial.js","./manifest.webmanifest","./arena.webp","./cover.webp","./private-collectibles.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png","./FM27.ico"];
 self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url=>new Request(url,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("flutlicht-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
@@ -19,10 +19,17 @@ self.addEventListener("fetch", event => {
 });
 
 self.addEventListener("message",event=>{
-  if(event.data!=="check90")return;
+  if(!["check90","repair7"].includes(event.data)||!event.ports[0])return;
   event.waitUntil((async()=>{
-    const cache=await caches.open(CACHE);
-    const all=await Promise.all(FILES.map(url=>cache.match(url)));
-    event.ports[0].postMessage(all.every(r=>r?.ok)?"1.0-rc6":"missing");
+    try{
+      const cache=await caches.open(CACHE);
+      const missing=async()=>{const found=await Promise.all(FILES.map(url=>cache.match(url)));return FILES.filter((_,i)=>!found[i]?.ok)};
+      let absent=await missing();
+      if(absent.length&&event.data==="repair7"){
+        await cache.addAll(absent.map(url=>new Request(url,{cache:"reload"})));
+        absent=await missing();
+      }
+      event.ports[0].postMessage(absent.length?"missing":"1.0-rc7");
+    }catch{event.ports[0].postMessage("missing")}
   })());
 });

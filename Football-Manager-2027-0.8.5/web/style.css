@@ -1172,3 +1172,73 @@ html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .view6 .summer-steps .current{background:#d8f3b2;border-color:#8aba6d}
 .bank5 .free-slots i{background:#dff4cf;border-color:#bddbb2;color:#144633}
 .bank5 .free-slots i.used{background:#eef1ed;color:#51655c}
+/* RC7 · Touch, breite Geräte und Querformat */
+.repair7{margin:10px 0}
+.live71{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.live71 .controls7{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.live71 .controls7 button{min-height:44px;padding-inline:5px;font-size:14px}
+@media(pointer:coarse){
+ button,summary,.switch5 button,#menu90 button,.jump6 button,.view6 .jump6 button{touch-action:manipulation;min-height:44px}
+ .field5 button,.boardRC button{touch-action:none}
+ #app .content{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+ .live71{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+ #app .shell .dock90{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right))}
+ .jump6,.railRC,.cards4,.chips4{overscroll-behavior-x:contain}
+ #app input:not([type=checkbox],[type=radio]),#app select,#app textarea{font-size:16px}
+}
+@media(min-width:740px) and (max-width:860px){
+ .day2,.bankGrid5{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ .day2 .prep2{margin:0}.day2 .stadium2{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
+ .day2 .sides2{align-items:center}
+ .shell .dock90{max-width:610px;margin-inline:auto}
+ .shell .quick2 button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px}
+ #menu90{width:min(720px,94%);margin:auto;border-radius:22px}
+ #menu90 .areas90{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .live71 .dash-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+ .live71 .dash-grid>.panel:last-child{max-height:80dvh;overflow-y:auto;position:sticky;top:15px}
+}
+@media(min-width:690px) and (max-width:1100px){
+ .zone4 .cards4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .zone4 .card4,.zone4 .transfer4{padding:12px}
+ .zone4 .skills4,.zone4 .actions4{gap:5px}
+ .zone4 .ident4 strong{font-size:16px}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:560px){
+ .live71{padding-block:5px max(12px,env(safe-area-inset-bottom))}
+ .live71>.panel-head{margin:0 0 4px}
+ .live71 .dash-grid{grid-template-columns:1fr}
+ .live71 .dash-grid>.panel{padding:9px}
+ .live71 .dash-grid>.panel:last-child{max-height:none;position:static}
+ .live71 .matchup{min-height:36px;margin:0;padding:0}
+ .live71 .matchup>div:not(.match-score){flex-direction:row;justify-content:center}
+ .live71 .matchup .big{width:26px;height:29px;font-size:10px}
+ .live71 .match-score{font-size:20px}
+ .live71 .line71{padding-top:4px;margin:4px 0;gap:5px}
+ .live71 :is(.filmRC,.field71){float:left;width:min(49%,calc(150dvh - 180px));margin:4px 14px 12px 0}
+ .live71 .filmRC+small{margin-block:5px}
+ .live71 .rowRC{padding:4px;font-size:11px}
+ .live71 .dash-grid>.panel:first-child>details{display:flow-root;margin:6px 0;padding:7px}
+ .live71 .controls7{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .live71 .controls7 button{font-size:12px}
+ .live71 .segments{clear:both}
+ .shell .dock90{bottom:max(4px,env(safe-area-inset-bottom));padding:3px}
+ .shell .dock90 button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+}
+@supports(content-visibility:auto){
+ .zone4 .cards4>.card4,.zone4 .cards4>.transfer4{content-visibility:auto;contain-intrinsic-size:auto 290px}
+}
+/* Avoid dark native select surfaces inside light panels in WebKit. */
+#app :is(.view6,.welcome,.editor81,.select5,.inbox-popover,.pair4,.tactics5 .panel,.bank5 .panel) select:not([multiple]){
+ -webkit-appearance:none;appearance:none;color-scheme:light;background-color:#f8faf6;color:#123629;
+ background-image:linear-gradient(45deg,transparent 50%,#285743 50%),linear-gradient(135deg,#285743 50%,transparent 50%);
+ background-repeat:no-repeat;background-size:6px 6px;background-position:calc(100% - 17px) 52%,calc(100% - 11px) 52%;padding-right:30px
+}
+@media(min-width:740px) and (min-height:760px) and (pointer:coarse){
+ .tactics5 .boardRC.field5{height:max(560px,calc(var(--lines)*115px))}
+ .tactics5 .field5 .portrait4{width:46px;height:46px}
+ .tactics5 .boardRC.field5 button{font-size:13px}
+}
+@media(max-width:860px) and (pointer:coarse){
+ #app .content{padding-left:14px;padding-right:14px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ #app .live71{padding-inline:12px}
+}

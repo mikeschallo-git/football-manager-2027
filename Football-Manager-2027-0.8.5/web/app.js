@@ -238,9 +238,9 @@ function strategyClick85(d){
   }
   save();render();return true;
 }
-function liveStatus85(g){
+function liveStatus85(g,plans=E.matchPlan(state,g)){
   const l=state.live,ref=E.referee(state,g),ev=l.incidents??[];
-  const count=id=>E.matchPlan(state,g).find(x=>x.team.id===id).ids.filter(pid=>!E.off85(state,pid)).length;
+  const count=id=>plans.find(x=>x.team.id===id).ids.filter(pid=>!E.off85(state,pid)).length;
   return `<div class="line71"><small>${ref.name} · ${ref.style}</small><b>${count(g.home)} gegen ${count(g.away)}</b></div>
   ${ev.filter(e=>e.teamId===state.clubId&&state.lineup.includes(e.playerId)&&e.type!=="yellow").map(e=>`<div class="urgent85">${esc(e.name)} · ${esc(e.detail)}${e.type==="injury"?`<button data-replace85="${esc(e.playerId)}" class="text-btn">Ersatz wählen →</button>`:""}</div>`).join("")}`;
 }
@@ -487,7 +487,7 @@ function office(){const c=club();return title("Verein","Verwalte deinen Spielsta
   `<div class="dash-grid"><section class="panel"><div class="panel-head"><h2>Finanzen</h2></div><span class="small-muted">Verfügbares Budget</span><div class="big-number">${money(c.budget)}</div><p class="footnote">Gehälter pro Ligaspieltag: ${money(E.payroll(c))}. Personal und Vereinsbetrieb: ${money(E.clubCosts(state))} pro Ligaspieltag. Einnahmen und Ausgaben werden automatisch verbucht.</p></section>
   <section class="panel"><div class="panel-head"><h2>Spielstand</h2><span>${status()}</span></div><p>Deine Karriere wird nach jeder Änderung automatisch in diesem Browser gespeichert. Erstelle zusätzlich eine Sicherung, um sie später auf ein anderes Gerät zu übertragen.</p><div class="actions"><button class="secondary" data-action="export">Exportieren</button><button class="secondary" data-action="import">Importieren</button></div><hr><button class="danger" data-action="reset">Neue Karriere beginnen</button></section>
   <section class="panel"><h2>Spielschwierigkeit</h2>${gameDifficultyControls("game-difficulty",state.difficulty)}<p class="footnote">Die Einstellung gilt ab sofort und bleibt im Spielstand gespeichert. Keine Verträge, Gegenstände oder bisherigen Ergebnisse werden zurückgesetzt.</p></section>
-  <section class="panel"><h2>Offline-Modus</h2><p>${connection90()}</p><p class="footnote">Football Manager 2027 · Version 1.0-rc6</p></section></div>`;}
+  <section class="panel"><h2>Offline-Modus</h2><p>${connection90()}</p><button class="secondary repair7" data-offline7="1">Offline-Dateien prüfen</button><p class="footnote">Fehlende Dateien werden bei bestehender Verbindung nachgeladen. Dein Spielstand bleibt auf diesem Gerät.</p><p class="footnote">Football Manager 2027 · Version 1.0-rc7</p></section></div>`;}
 function brandMark(){return '<img class="fm-mark" src="'+assetRoot+'icon-192.png" width="48" height="48" alt="">';}
 let askIntro=false;
 const book3="M12 6Q8 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q16 3 12 6V21";
@@ -532,7 +532,7 @@ function launchScreen(){
  <button class="guide3" data-help="index-open">${glyph90(book3)} Tutorial &amp; Spielhilfe ${arrow}</button>
  <div class="files3"><button data-action="import">Spielstand importieren</button>${state?'<button data-action="export">Spielstand exportieren</button>':""}</div>
  </section></div>
- <footer>FOOTBALL MANAGER 2027 <span>1.0 RC6</span></footer>
+ <footer>FOOTBALL MANAGER 2027 <span>1.0 RC7</span></footer>
  </div></main>`;
 }
 function welcome(){E.configure(dbPack&&dbUse?dbPack.clubs.length:(profile56?60:58));if(chosen>=E.DOMESTIC)chosen=36;
@@ -913,7 +913,7 @@ function liveView(){
   const l=state.live,g=E.liveGame(state),pool=club().squad,xi=state.lineup.filter(id=>!E.sent85(state,id)).map(id=>pool.find(p=>p.id===id)),q=xi.find(p=>p.id===exitPlayer)??xi[0];exitPlayer=q.id;
   const bench=pool.filter(p=>p.pos===q.pos&&E.isAvailable(p)&&!state.lineup.includes(p.id)&&!l.out.includes(p.id));
   const match85=E.matchPlan(state,g);
-  const dots=[g.home,g.away].map((id,k)=>{
+  const dots=l.film?"":[g.home,g.away].map((id,k)=>{
     const info=match85[k],rows=E.assignedSlots(info.team.squad,info.ids,info.formation).reverse();
     let number=0;
     return rows.map((row,i)=>Array.from({length:row.count},(_,j)=>{
@@ -926,8 +926,8 @@ function liveView(){
     }).join("")).join("");
   }).join("");
   return `<main class="live71 ${l.cup?"cup-live":""} ${liveTimer?"playing":""}">${showNotice()}<div class="panel-head"><h2>Live · ${l.cup?esc(E.cupLabel(state,l.cup)):"Spieltag "+(state.round+1)}</h2><div class="topbar-right"><b>${l.min}′ ${l.min===45?"Halbzeit":liveTimer?"":"Pause"}</b>${helpButton()}${newsBell()}</div></div>
-  <div class="dash-grid"><section class="panel">${matchup({...g,hg:l.hg,ag:l.ag})}${liveStatus85(g)}${l.film?filmRC(l.film):`<div class="field71 ${l.side?"reverse":""}">${dots}<b></b></div>`}${boardRC()}
-  <div class="line71"><button class="primary" data-live="toggle">${liveTimer?"Pause":"Weiter"}</button><button class="secondary" data-live="step">+5 Min.</button><button class="secondary" data-live="finish">Bis Abpfiff</button></div>
+  <div class="dash-grid"><section class="panel">${matchup({...g,hg:l.hg,ag:l.ag})}${liveStatus85(g,match85)}${l.film?filmRC(l.film):`<div class="field71 ${l.side?"reverse":""}">${dots}<b></b></div>`}${boardRC(match85)}
+  <div class="line71 controls7"><button class="primary" data-live="toggle">${liveTimer?"Pause":"Weiter"}</button><button class="secondary" data-live="step">+5 Min.</button><button class="secondary" data-live="finish">Bis Abpfiff</button></div>
   <div class="segments">${E.TACTICS.map(t=>`<button data-live="tactic" data-choice="${t}" class="${t===state.tactic?"selected":""}">${t}</button>`).join("")}</div>
   ${planPanel()}<h3>Auswechslungen · ${l.out.length}/5</h3><div class="slots71"><label>Vom Platz<select id="exit71">${xi.map(p=>`<option value="${esc(p.id)}" ${p===q?"selected":""}>${E.off85(state,p.id)?"Verletzt · ":l.incidents?.some(e=>e.playerId===p.id)?"Gelb · ":""}${E.primaryRole(p)} · ${esc(p.name)} · ${p.fitness}%</option>`).join("")}</select></label><label>Einwechseln<select id="enter71">${bench.map(p=>`<option value="${esc(p.id)}">${E.primaryRole(p)} · ${esc(p.name)} · ${p.fitness}%</option>`).join("")||"<option>Kein Ersatz</option>"}</select></label></div><button class="secondary" data-live="swap" ${!bench.length||l.out.length>=5?"disabled":""}>Wechsel durchführen</button></section>
   <section class="panel"><h2>Live-Ticker</h2>${ticker71(l.log)}</section></div></main>`;
@@ -1000,7 +1000,7 @@ function render(){
   if(state.live){app.innerHTML=liveView();return;}
   if(state.pendingCup){app.innerHTML=pendingCupView();return;}
   const views={hub:hubView,personnel:personnelPage,business,fans,dashboard,summer:summerPage,squad,tactics,training,league,cups,fixtures,market,scouting,office,profile,career:careerPage,private:privateLife};
-  app.innerHTML=`<div class="shell" data-view="${page}" data-day="1" ${M.pendingUnlock(manager())!==null||E.pendingTrophy(state)?"inert":""}><aside class="sidebar"><button class="brand brand-home" data-action="home" aria-label="Hauptmenü">${brandMark()}<div><strong>FM 2027</strong><small>Hauptmenü</small></div></button><div class="current-team">${icon(club(),"big")}<div><b>${esc(club().name)}</b><small>${E.leagueName(club().division)} · Saison ${state.season}</small></div></div><nav>${nav.map(([key,label,symbol])=>`<button class="${page===key?"active":""}" data-page="${key}"><span class="nav-icon">${symbol}</span><span>${label}</span></button>`).join("")}</nav><div class="sidebar-foot"><span class="online-dot"></span> ${status()}<small>Version 1.0-rc6</small></div></aside>
+  app.innerHTML=`<div class="shell" data-view="${page}" data-day="1" ${M.pendingUnlock(manager())!==null||E.pendingTrophy(state)?"inert":""}><aside class="sidebar"><button class="brand brand-home" data-action="home" aria-label="Hauptmenü">${brandMark()}<div><strong>FM 2027</strong><small>Hauptmenü</small></div></button><div class="current-team">${icon(club(),"big")}<div><b>${esc(club().name)}</b><small>${E.leagueName(club().division)} · Saison ${state.season}</small></div></div><nav>${nav.map(([key,label,symbol])=>`<button class="${page===key?"active":""}" data-page="${key}"><span class="nav-icon">${symbol}</span><span>${label}</span></button>`).join("")}</nav><div class="sidebar-foot"><span class="online-dot"></span> ${status()}<small>Version 1.0-rc7</small></div></aside>
   <main class="content">${home2()}${showNotice()}${screen6(views)}</main>${mobile90()}</div><input id="import-file" type="file" accept=".json,application/json" hidden>${unlockDialog()}${trophyDialog()}`;
   shortcuts6();
   const planInput6=app.querySelector?.("#plan6");
@@ -1017,6 +1017,7 @@ function render(){
 app.addEventListener("click",event=>{
   const b=event.target.closest("button");if(!b||b.disabled)return;
   const d=b.dataset;
+  if(d.offline7){check90(true);return}
   if(d.top6){window.scrollTo(0,0);return}
   if(d.detail6){detailed6=!detailed6;render();return}
   if(d.intro){decideIntro(d.intro);return}
@@ -1495,21 +1496,24 @@ function update90(message,ready=false){
   document.querySelectorAll?.(".offline90").forEach(el=>el.textContent=message);
 }
 let checkSeq90=0;
-async function check90(){
+async function check90(repair=false){
   const seq=++checkSeq90;
   if(!navigator.serviceWorker||location.protocol==="file:")return update90("Lokaler Start · App-Installation über HTTPS");
   try{
-    await navigator.serviceWorker.register("./sw.js");
+    if(repair)update90("Offline-Dateien werden geprüft …");
+    const current=await navigator.serviceWorker.getRegistration?.("./");
+    if(!current?.active||navigator.onLine!==false)await navigator.serviceWorker.register("./sw.js").catch(err=>{if(!current?.active)throw err});
     const reg=await navigator.serviceWorker.ready;
     const channel=new MessageChannel();
     const result=await new Promise((resolve,reject)=>{
       const timer=setTimeout(reject,8000);
       channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data)};
-      reg.active.postMessage("check90",[channel.port2]);
+      reg.active.postMessage(repair?"repair7":"check90",[channel.port2]);
     });
     if(seq!==checkSeq90)return;
-    if(result==="1.0-rc6")update90("✓ Offline bereit",true);
-    else update90("Offline-Speicher unvollständig · online neu öffnen");
+    if(result==="1.0-rc7")update90("✓ Offline bereit",true);
+    else if(result==="missing")update90("Dateien fehlen · online unter Verein prüfen");
+    else update90("Neue Version verfügbar · App neu öffnen");
   }catch{if(seq===checkSeq90)update90("Offline-Start ungeprüft · online neu öffnen")}
 }
 
@@ -1633,9 +1637,9 @@ function filmRC(f,replay=false){
  ${f.stat.map((a,i)=>rowRC(`<b>${esc(f.names[i])} · ${Math.round(100*a.ball/Math.max(1,+a.ball+num(f.stat[1-i].ball)))} %</b>`,`${+a.ok}/${+a.passes} Pässe · ${+a.shots} Schüsse · ${num(a.xg).toFixed(2)} xG`)).join("")}
  ${replay?'<div class="railRC">'+f.clips.map((a,i)=>buttonRC("clip",+a.min+"′"+(a.goal?" ⚽":""),i,c===a)).join("")+"</div>":""}`;
 }
-function boardRC(){
+function boardRC(plans){
  const g=state.live?E.liveGame(state):E.nextGame(state);if(!g||!E.validateLineup(state))return "";
- const points=E.field(state,E.matchPlan(state,g).find(a=>a.team.id===state.clubId));
+ const points=E.field(state,(plans||E.matchPlan(state,g)).find(a=>a.team.id===state.clubId));
  return `<details class="panel rc" ${selectedRC?"open":""}><summary>Positionsbrett · Spielrichtung →</summary><p>Spieler ziehen oder antippen und Ziel wählen. Eine höhere Linie stärkt den Angriff und öffnet Räume hinten.</p><div class="boardRC">${points.map((a,i)=>`<button data-rc="pin" data-v="${esc(a.id)}" class="${a.id===selectedRC?"hot":""}" style="left:${a.x}%;top:${a.y}%" title="${esc(a.name)}">${i+1}</button>`).join("")}</div><p>${points.map((a,i)=>(i+1)+" "+esc(a.name.split(" ").at(-1))).join(" · ")}</p>${buttonRC("reset","Grundordnung")}${["Ab 75′ Führung sichern","Ab 60′ Rückstand aufholen"].map((a,i)=>buttonRC("rule",(state.plus.rules[i]?"✓ ":"")+a,i,state.plus.rules[i])).join("")}</details>`;
 }
 function extrasRC(){
@@ -1815,5 +1819,8 @@ app.addEventListener("pointerup",e=>{
 
 
 render();
-navigator.serviceWorker?.addEventListener?.("controllerchange",check90);
+navigator.serviceWorker?.addEventListener?.("controllerchange",()=>check90());
+document.addEventListener?.("visibilitychange",()=>{
+  if(document.hidden&&liveTimer){stop71();notice="Spiel pausiert. Mit Weiter geht es zurück auf den Platz.";render()}
+});
 check90();
