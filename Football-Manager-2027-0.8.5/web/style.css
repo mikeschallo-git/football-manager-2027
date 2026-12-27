@@ -1021,3 +1021,154 @@ html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .tactics5 .subs5{scroll-margin-bottom:116px}
 .tactics5 .select5 select{background:#fff;color:#10392c;border:1px solid #c9d7ca}
 .chat5 .list5>p{padding:10px}
+/* RC6 · Untermenüs */
+:is(#menu90,.view6,.help-screen,.editor81,.welcome,.inbox-popover){
+ color-scheme:light;--text:#122f27;--bg:#f3f5ef;--surface:#fff;--surface2:#eef3ec;--border:#dae4d9;--green:#146044;--green-dark:#d8f3d9;--muted:#516b60;--bad:#ab3a28;color:var(--text);--lime:#caf665
+}
+#menu90{border:none;background:#f3f5ef;padding:0 16px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px #102e2226;overflow-y:auto;max-height:90dvh}
+#menu90 header{position:sticky;top:0;z-index:2;background:#f3f5ef;padding:10px 0}
+#menu90 .panel-head{margin:0 0 8px}
+#menu90 h2{font-size:23px}
+#menu90 :is(button,label){display:flex;align-items:center;gap:8px;background:white;border-radius:14px;color:#153e32;border:1px solid #dfe7dd;padding:10px}
+#menu90 [hidden],.view6 [hidden]{display:none!important}
+#menu90 label{padding:0 12px}
+#menu90 input{background:none;border:none;min-height:44px;min-width:0;flex:1;font-size:16px;color:#143a2d}
+#menu90 h3{font-size:12px;letter-spacing:.085em;text-transform:uppercase;color:#50665b;margin:14px 0 8px}
+#menu90 .areas90{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#menu90 button{font-size:13px;line-height:1.23;font-weight:650;text-align:left;overflow-wrap:anywhere;box-shadow:none;min-width:0}
+#menu90 svg{flex:none;color:#206247}
+#menu90 button[aria-current],#menu90 button:hover{background:#d6f5bc;color:#123426}
+#menu90 .panel-head button{border-radius:50%;min-height:42px;width:42px;justify-content:center}
+#menu90>button{justify-content:center;background:#153e32;color:white}
+@media(max-width:365px){#menu90{padding-inline:10px}#menu90 button{font-size:12px;padding:8px 6px;gap:5px}#menu90 svg{width:17px}}
+.view6{max-width:1080px;margin:auto;padding-bottom:24px;min-width:0;overflow-wrap:anywhere}
+.view6 .page-title{margin:18px 0 16px;align-items:center;gap:12px}
+.view6 .page-title h1,.welcome h1,.editor81 h1{font-size:clamp(24px,5.8vw,34px);line-height:1.1;letter-spacing:-.045em}
+.view6 .page-title p{font-size:13px;line-height:1.45;margin-top:6px;color:var(--muted)}
+.section6{display:flex;align-items:center;gap:7px;color:var(--green);font-size:11px;letter-spacing:.105em;text-transform:uppercase;font-weight:750;margin:0 0 8px}
+.section6 svg{width:18px;height:18px}
+.view6 .compactRC{float:right;margin:14px 0 8px 6px}
+.view6 .compactRC button{font-size:12px;min-height:38px}
+.jump6{clear:both;display:flex;overflow-x:auto;gap:6px;margin:0 0 14px;padding:2px 0 4px;scrollbar-width:thin}
+.jump6 button{flex:none;min-height:38px;border-radius:22px;padding:6px 13px;background:#e1ebdf;font-size:13px;font-weight:600}
+:is(.view6,.editor81,.welcome,.help-screen,.inbox-popover) :is(.panel,.help-card,.inbox-message,.club-option){background:white;border:1px solid var(--border);border-radius:19px;color:var(--text);box-shadow:0 3px 10px #103e2305;scroll-margin-top:16px}
+:is(.view6,.editor81,.welcome,.help-screen,.inbox-popover) :is(p,small,label,th,.footnote,.small-muted,.panel-head>span){color:var(--muted)}
+:is(.view6,.editor81,.welcome,.help-screen,.inbox-popover) :is(button,input,select,textarea){border-radius:12px;color:var(--text);box-shadow:none}
+:is(.view6,.editor81,.welcome,.help-screen,.inbox-popover) :is(input,select,textarea){border:1px solid #cddcd1;background:#f8faf6;min-height:44px;max-width:100%;padding:8px;min-width:0}
+:is(.view6,.editor81,.welcome,.help-screen,.inbox-popover) :is(.secondary,.help-back,.help-close,.help-return){color:#154633;background:#eaf1e7;border:1px solid #d9e5d7}
+:is(.view6,.editor81,.welcome,.help-screen,.inbox-popover) :is(button.selected,.secondary.selected,button.primary,button.help-primary,.selected.club-option,.help-return){color:#fff;background:#124837;border-color:#124837}
+:is(.view6,.editor81,.welcome,.help-screen,.inbox-popover) button:hover:not(:disabled){background:#d3f0c2;color:#123729}
+:is(.view6,.editor81,.welcome,.help-screen,.inbox-popover) button:disabled{opacity:.6}
+:is(.view6,.editor81,.welcome,.help-screen,.inbox-popover) :is(.player-link,.text-btn){background:none;color:#146044}
+.view6 :is(.panel,.rc) h2{font-size:18px;line-height:1.18;letter-spacing:-.035em;color:var(--text)}
+.view6 :is(.metrics,.health-summary,.scout-overview,.profile-rating,.private-facts){gap:8px}
+.view6 :is(.metrics article,.health-summary article,.scout-overview article,.profile-rating>div,.private-facts>div,.camp-card,.job-card,.mentor-card,.intensity-description,.scout-filters,.board-quote,.record-box>div,.trophy-grid article,.gate71,.rowRC,.line71,.staff-candidate,.summer-player,.private-offer){background:#f0f5ed;color:var(--text);border-color:#dde7db;border-radius:13px;padding:12px}
+.view6 :is(.metrics article,.scout-overview article){background:white}
+.view6 :is(.metrics article:first-child,.scout-overview article:first-child){background:#d7f4b4}
+.view6 :is(.metrics,.health-summary,.scout-overview,.profile-rating) :is(strong,b){color:#174a39;letter-spacing:-.035em}
+.view6 :is(.metrics,.health-summary,.scout-overview,.profile-rating,.private-facts,.trophy-grid) span{color:var(--muted)}
+.view6 :is(.competition-tabs,.market-tools,.cup-stages){gap:6px;margin:12px 0}
+.view6 :is(.rowRC,.line71,.staff-candidate){margin:7px 0}
+.view6 .heroRC,.view6 .progress6,.view6 .cup-hero,.view6 .summer-hero,.help-screen .help-hero{--text:#fff;--muted:#d6ecdf;--green:#caf665;color:white;border:0;border-radius:21px;padding:20px;background:radial-gradient(ellipse at 115% -15%,#87b863,#24624b 35%,#103d34 75%)}
+.view6 .heroRC h1{color:#fff;font-size:27px}
+.view6 .heroRC span{color:#d6ecdf}
+.view6 .heroRC small{color:#caf665}
+.view6 .progress6 button{background:#caf665;border:0;color:#113c2c;padding:9px 16px;margin-top:12px}
+.progress6 progress{width:100%;accent-color:#caf665;height:14px;margin:14px 0 6px}
+.view6 .top6{display:block;margin:20px auto;background:transparent;color:#27533f;padding:8px 18px;border-radius:22px}
+.view6 .fixture{padding:12px 5px}
+.view6 :is(.fixture.own,tr.own){background:#e2f5cc;color:#163d2d}
+.view6 .fixture strong{background:#e8eee7;color:#133b2d;padding:7px;border-radius:9px}
+.view6 .cup-accent,.view6 .cup-shortcut{background:#f1edfc;border-color:#d3c4f4}
+.view6 .cup-accent h2{color:#6243a0}
+.view6 .standings td,.view6 .standings th{background:transparent;color:inherit}
+.view6 .standings tbody tr:hover{background:#edf6e6}
+.view6 .standings .points{font-weight:800;color:#104534}
+.view6 .standings .promotion{color:#137042}
+.view6 .standings .relegation{color:#af3021}
+.view6 .details6{display:none}
+.view6 .scout-person .portrait4,.view6 .training-table .portrait4,.view6 .player-hero-id .portrait4{width:42px;height:42px;vertical-align:middle;border-radius:50%;background:#dfecdb;flex:none;margin-right:6px}
+.view6 .player-hero-id .portrait4{height:74px;width:74px}
+.view6 :is(.meter,.attribute-track){background:#dfeadf}
+.view6 .graphRC{background:#edf7ed;color:#246548}
+.view6 #plan6{width:100%;margin-bottom:10px}
+.view6 .training-table td{background:transparent}
+.view6 .training-table tr:hover{background:#f1f7ed}
+.editor81,.welcome,.help-screen,body:has(.editor81){background:#f3f5ef}
+.inbox-popover,.welcome .welcome-bottom,.welcome .welcome-header,.help-screen .help-head{background:#fff;border-color:#dfe6dc}
+.inbox-popover .inbox-message.unread,.help-screen .help-tip{background:#e5f5d6;color:#184230}
+.help-screen .help-card,.help-screen .help-card b,.help-screen .help-steps b{color:#123c2d}
+.help-screen .help-card span{color:#516b60}
+.welcome .club-option.selected :is(small,span,b){color:white}
+@media(max-width:740px){
+ :is(.view6,.editor81,.help-screen,.inbox-popover,.welcome) :is(input,select,textarea){font-size:16px}
+ .view6 .panel{padding:15px}
+ .view6 .page-title{display:grid;grid-template-columns:minmax(0,1fr)}
+ .view6 .page-title button{width:100%;min-height:44px}
+ .view6 .details6{display:block;margin:0 0 10px auto;font-size:12px;background:#edf3e9;padding-inline:12px}
+ .view6 table.brief6{width:100%;min-width:0;table-layout:auto}
+ .view6 table.brief6 :is(th,td):nth-child(n+4):nth-child(-n+7){display:none}
+ .view6 table.brief6 :is(th,td){padding:10px 3px;font-size:12px;white-space:normal;position:static}
+ .view6 table.brief6 .teamname{min-width:0;white-space:normal;font-size:12px;gap:5px}
+ .view6 table.brief6 .teamname span{white-space:normal}
+ .view6 .training-table,.view6 .training-table tbody{display:block;min-width:0;width:100%}
+ .view6 .training-table thead{display:none}
+ .view6 .training-table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 4px;padding:12px 0;border-top:1px solid var(--border)}
+ .view6 .training-table tr td{display:block;position:static;white-space:normal;padding:0;border:0;text-align:left;min-width:0;width:auto}
+ .view6 .training-table tr td:is(:first-child,:nth-child(5),:last-child){grid-column:1/-1}
+ .view6 .training-table tr td:nth-child(3):before{content:"Stärke "}
+ .view6 .training-table tr td:nth-child(4):before{content:"Fit "}
+ .view6 .training-table tr td select{width:100%;max-width:100%}
+ .view6 .training-table tr td:first-child{display:flex;align-items:center}
+ .view6 .training-table tr td:empty{display:none}
+}
+#app :is(#menu90,.view6,.editor81,.welcome,.inbox-popover,.help-screen,.select5) :is(input[type=search],input[type=text],select,textarea){background:#f8faf6;color:#123629;border-color:#cddcd1}
+#app :is(.view6,.editor81,.inbox-popover,.help-screen,#menu90) input::placeholder{color:#5d7468}
+#app #menu90 input{background:#fff}
+#app .view6 .scout-filters{background:#edf4e9}
+.help-screen :is(.help-head h1,.help-detail h2,.help-kicker,.help-group h2,.help-steps h3,.help-tip b,.help-card i){color:#173e30}
+.help-screen .help-steps li{background:white;border-color:#dbe5d8}
+.help-screen .help-head{background:none}
+.help-screen .help-pager button{color:white;background:#154632}
+.help-screen .help-pager button:hover{color:#113526}
+.view6 :is(.talent-line b,.role-progress+span,.role-skill,.scout-person b,.movement-list span){color:#165840}
+.view6 :is(.selected,.primary) :is(small,span,b){color:#f5fff3}
+.view6 .role-progress{background:#dce7df}
+.view6 .role-progress i{background:#197a57}
+.view6 .progress6+.panel{margin-top:14px}
+.view6 .compactRC{float:none;position:relative;margin:0}
+.view6 .compactRC button{position:absolute;right:0;top:-8px;z-index:1;min-height:34px}
+.view6 .compactRC+.page-title .section6{margin-bottom:18px}
+.view6 [data-rc=tab].selected:hover:not(:disabled){background:#124837;color:white}
+.view6 :is(.standings td,.standings th){border-color:#e4ece4}
+.view6 .camp-card{margin-bottom:6px}
+.view6 .top6,.view6 .jump6 button{border:1px solid #d5e0d4}
+.view6 .section6{color:#156044}
+.view6 .page-title .section6{letter-spacing:.1em}
+.view6 .staff-candidate{background:white}
+.view6 .staff-candidate button{flex-shrink:0}
+.view6 :is(.summer-hero,.cup-hero,.heroRC,.progress6) button.secondary{background:white;color:#11452f}
+@media(min-width:741px){.view6 .compactRC button{position:static}.view6 .compactRC{float:right;margin:4px 0 0 10px}}
+.view6 .camp-grid article,.view6 .board-goal>div{background:#eff6ed;border-color:#dbe5d8;border-radius:14px}
+.view6 .relegation{color:#ae3d29!important}
+.view6 .promotion{color:#126141!important}
+.help-screen .help-tip strong{color:#1a4934}
+.view6 button.secondary.selected,.view6 button.secondary.selected:hover:not(:disabled),.view6 button.primary:hover:not(:disabled){background:#124837;color:white}
+:is(.bank5,.tactics5) :is(.panel,.asset-card,.private-asset-filters,.asset-grid+.footnote){color-scheme:light;--text:#12392c;--muted:#50695f;--border:#dfe7dd;--green:#146044;--surface:#fff;--surface2:#eef3ed;--bad:#9b311f;color:var(--text)}
+:is(.bank5,.tactics5) :is(.panel,.asset-card){border-radius:19px;border:1px solid var(--border);background:white}
+:is(.bank5,.tactics5) :is(.panel,.asset-card,.private-asset-filters) button{border-radius:11px;min-height:42px}
+:is(.bank5,.tactics5) :is(.panel,.asset-card,.private-asset-filters) :is(button.primary,button.selected,button:hover:not(:disabled)){color:white;background:#144738;border-color:#144738}
+:is(.bank5,.tactics5) :is(.panel,.asset-card) :is(.private-offer,.collection-summary>div,.activity-grid article,.player-choice.active,.effect82 div,.roomgrid85 article,.mini-stat){background:#e8f4e3;color:#193e2d;border-color:#d6e5d6}
+.tactics5 .panel .player-choice.active:hover:not(:disabled){background:#d6edca;color:#193e2d}
+.tactics5 .panel .player-choice:hover:not(:disabled){background:#e8f0e2;color:#193e2d}
+.tactics5 .panel .choice-role{color:#156044}
+.tactics5 .player-choice.active .check-box{color:white;background:#156044}
+#app :is(.tactics5,.bank5) .panel :is(select,input[type=text],input[type=number]),#app .tactics5 .panel :is(.advice85,.roomgrid85 article,.effect82 div){color:#133c2c;background:#f2f7ef;border-color:#d4e4d7}
+.tactics5 .panel .advice85 p{color:#4d685a}
+.bank5 .panel .private-meter{background:#e2ecdf}
+.bank5 .panel .person-avatar{color:white}
+.bank5 .panel .private-label input{color:var(--text);background:var(--surface2)}
+.view6 .summer-steps>div{background:#fff;border-color:#d7e2d4;color:#244538}
+.view6 .summer-steps .current{background:#d8f3b2;border-color:#8aba6d}
+.bank5 .free-slots i{background:#dff4cf;border-color:#bddbb2;color:#144633}
+.bank5 .free-slots i.used{background:#eef1ed;color:#51655c}

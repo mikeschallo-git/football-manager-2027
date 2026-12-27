@@ -7,11 +7,11 @@ const chapters=[
  ["Verein wählen","Im Hauptmenü auf Neue Karriere tippen. Wähle eine Liga, deinen Verein und den Schwierigkeitsgrad. Schwierigkeitsgrad und Startkader bestimmen, wie anspruchsvoll der Einstieg wird."],
  ["Optional eigene Daten","Wenn du ein Datenpaket hast, importiere es zuerst im Datenbank-Editor und aktiviere es bei der Vereinswahl. Es gilt für die neue Karriere; laufende Karrieren bleiben unverändert."],
  ["Erste Woche","Öffne Übersicht, prüfe Startelf und Taktik, bestätige die elf einsatzbereiten Spieler und führe das Mannschaftstraining durch. Erst danach lohnt sich der erste Spieltag."],
- ["Orientierung","Am Smartphone: Übersicht, Kader, Taktik, Transfers und Mehr in der unteren Leiste. Am PC: die Seitenleiste. Das Vereinswappen oben führt zum Hauptmenü. Die Spielhilfe lässt sich über ? erneut öffnen."]
+ ["Orientierung","Auf dem Smartphone findest du unter Mehr alle Bereiche. Suche dort zum Beispiel nach Jugendakademie oder Gehalt. Auf dem PC nutzt du die Seitenleiste. Das Vereinswappen oben führt zum Hauptmenü. Die Spielhilfe lässt sich über ? erneut öffnen."]
  ],tip:"Eine neue Karriere ersetzt den aktiven Spielstand erst nach Bestätigung. Exportiere ihn vorher, wenn du ihn behalten möchtest."},
  {id:"dashboard",group:"Spieltag",title:"Übersicht & Spielvorbereitung",desc:"Die zwei wichtigsten Aufgaben vor jedem Ligaspiel.",steps:[
  ["Aufstellung","Prüfe Formation, Ausfälle, Fitness und die elf Starter. Die Schaltfläche Bestätigen schließt die Aufstellungsprüfung ab."],
- ["Training","Wähle passende Inhalte und Intensität im Trainingsbereich. Über Trainieren in der Übersicht wird die Einheit ausgeführt."],
+ ["Training","Wähle passende Inhalte und Intensität im Trainingsbereich. Über Einzeltraining findest du Spieler per Namenssuche. Über Trainieren in der Übersicht wird die Einheit ausgeführt."],
  ["Siegchance","Die Vorbereitungskarte zeigt 0/2 bis 2/2. Wenn du weder die Startelf bestätigst noch trainierst, liegt die Siegchance höchstens bei 30 %. Die Anzeige ist eine Prognose, kein garantiertes Ergebnis."],
  ["Spiel starten","Simulieren liefert das Ergebnis direkt. Live-Spiel ist bei gültiger Startelf verfügbar, sobald du die Aufstellung bestätigt oder trainiert hast. Beide Vorbereitungsschritte sind dennoch empfehlenswert. Beide Wege führen die Karriere weiter."]
  ],tip:"Vor jedem Spieltag: Startelf prüfen → trainieren → Gegner ansehen → spielen."},
