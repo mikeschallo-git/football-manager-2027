@@ -43,7 +43,7 @@ const chapters=[
  ],tip:"Wenn du im Spiel Hilfe öffnest, bleibt die Partie pausiert. Starte sie danach bewusst mit Weiter."},
  {id:"competitions",group:"Spieltag",title:"Liga, Pokale & Kalender",desc:"Tabellen, Wettbewerbe und Spieltermine.",steps:[
  ["Liga","Die Tabelle zeigt Spiele, Siege, Unentschieden, Niederlagen, Tore, Differenz und Punkte. Sieg = drei Punkte, Unentschieden = ein Punkt. Markierungen zeigen Auf- und Abstiegsbereiche."],
- ["Spielplan","Blättere nach Spieltagen oder nutze den Kalender unter Zentrale. Du kannst die Ergebnisse verschiedener Ligen prüfen und kommende Gegner ansehen."],
+ ["Spielplan","Blättere nach Spieltagen oder nutze den Kalender unter Zentrale. Die Spieltagsübersicht hebt dein Ergebnis hervor. Tippe auf eine Begegnung, um Torschützen, Karten, Verletzungen und (bei 2D-Live-Spielen) Spielstatistiken zu öffnen. Ältere Spiele zeigen nur tatsächlich gespeicherte Daten."],
  ["Pokale","Unter Pokale findest du Teilnehmer, Runden und Ergebnisse. Wenn nach dem Ligaspiel ein Pokalspiel ansteht, entscheide dort zwischen Live-Spiel und Schnellberechnung."],
  ["56-Vereine-Modus","Die 20er-Liga hat zusätzliche Partien. Diese werden in den Wochen 4, 12, 21 und 29 automatisch berechnet. Die Spielwochenanzeige bleibt bei 34."]
  ],tip:"Kontrolliere sowohl die Liga als auch Pokale, besonders vor wichtigen Partien."},

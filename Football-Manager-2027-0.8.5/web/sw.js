@@ -1,4 +1,4 @@
-const CACHE = "flutlicht-v1.0-rc7";
+const CACHE = "flutlicht-v1.0-rc8";
 const FILES = ["./","./index.html","./style.css","./manager.js","./engine.js","./app.js","./tutorial.js","./manifest.webmanifest","./arena.webp","./cover.webp","./private-collectibles.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png","./FM27.ico"];
 self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url=>new Request(url,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("flutlicht-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
@@ -29,7 +29,7 @@ self.addEventListener("message",event=>{
         await cache.addAll(absent.map(url=>new Request(url,{cache:"reload"})));
         absent=await missing();
       }
-      event.ports[0].postMessage(absent.length?"missing":"1.0-rc7");
+      event.ports[0].postMessage(absent.length?"missing":"1.0-rc8");
     }catch{event.ports[0].postMessage("missing")}
   })());
 });

@@ -945,7 +945,12 @@
         g.winner=g.hg===g.ag?(g.penalties[0]>g.penalties[1]?h.id:a.id):g.hg>g.ag?h.id:a.id;
         if(live&&g.penalties)g.ticker.unshift({min:90,text:"Elfmeterschießen · "+g.penalties.join(":")+" · "+s.teams[g.winner].name+" gewinnt"});
       }
-      g.events=[];if(own){g.referee=referee(s,g);g.goals??=[];settle(s,g,cupKey);}
+      g.events=[];g.goals??=[];
+      // Save only compact, what-was-actually-simulated statistics per fixture.
+      // No synthetic shot or possession statistics for quick simulation.
+      g.report8={mode:live?"live":"quick",formation:plans.map(p=>p.formation),tactic:plans.map(p=>p.tactic)};
+      if(live?.film?.stat?.length===2)g.report8.stats=live.film.stat.map(({ball,passes,ok,shots,xg})=>({ball,passes,ok,shots,xg}));
+      if(own){g.referee=referee(s,g);settle(s,g,cupKey);}
       [[h,hs,g.hg,g.ag,ht],[a,as,g.ag,g.hg,at]].forEach(([t,ids,gf,ga,tactic])=>{
         const blocked=new Set(t.squad.filter(p=>!isAvailable(p)).map(p=>p.id));
         t.squad.forEach(p=>{
@@ -960,7 +965,10 @@
         if(live){for(const goal of live.goals.filter(x=>x.team===t.id))t.squad.find(p=>p.id===goal.id).goals++;}
         else for(let i=0;i<gf;i++){
           const p=scorer(s,t,ids,Math.random()<.1?"pen":Math.random()<.13?"free":null);p.goals++;
-          if(own)g.goals.push({min:randomInt(1,90),name:p.name,team:t.id,id:p.id});
+          // NPC goals already have a simulated scorer; assign a deterministic match minute
+          // without changing the existing sequence of gameplay random draws.
+          const min=own?randomInt(1,90):1+((s.season*23+(s.round+1)*37+g.home*13+g.away*17+t.id*29+i*41)%90);
+          g.goals.push({min,name:p.name,team:t.id,id:p.id});
         }
         g.events.push(...(live?commit85(t,live):matchEvents(s,t,ids,tactic,g.referee?.factor??1)));
         tickHealth(s,t,blocked);
