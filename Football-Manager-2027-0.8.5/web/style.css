@@ -1290,3 +1290,53 @@ html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
  .day-head8 .panel-head{flex-wrap:wrap}.roundstats8 span,.matchfacts8 span{padding:8px}
  .goal8{font-size:.78rem}.scoreboard8 .matchup strong{font-size:.88rem}
 }
+
+/* RC11 – kompakte Ansichten und Dialoge */
+#app :is(.styles11,.assist11,.tabs11,.mode11,.fast11){display:flex;gap:5px;margin:9px 0;overflow:auto;scrollbar-width:thin}
+#app :is(.styles11,.assist11,.tabs11,.mode11,.fast11) button,#app .today11 button,#app .sheet11 button.toggle11{border:1px solid #d5e0d9;background:#fff;color:#16473b;border-radius:12px;padding:8px;min-height:44px;font:650 13px/1.25 system-ui;flex:auto}
+#app :is(.styles11,.tabs11,.mode11) button[aria-pressed=true],#app .assist11 button[data-delegate11]{background:#134a39;color:white}
+#app .tabs11 button{white-space:nowrap}
+#app .mode11{max-width:235px}
+#app .fast11 button{padding:5px;font-size:12px;background:#cafd80}
+#app .today11,.guide11,.log11{color:#14392f;margin:12px 0}
+#app .metrics11{display:grid;grid-template-columns:repeat(auto-fit,minmax(99px,1fr));gap:5px;margin:10px 0}
+#app .metrics11 button{padding:12px 3px;overflow-wrap:anywhere}
+#app .metrics11 small{display:block;color:#567268;font-size:11px;margin-bottom:4px}
+#app .metrics11 b{font-size:16px}
+#app .alert11,.tip11,.guide11,.log11,#app .today11 details{display:block;background:#fff3d4;padding:14px;border-radius:16px;text-align:left;margin:10px 0}
+#app .alert11 b{display:block;margin:4px 0}
+#app .tip11,#app .guide11,#app .log11,#app .today11 details{background:#e2f1e7;color:#123e31;font-size:14px}
+#app :is(.tip11,.guide11,.log11,.today11 details) p{color:#325949;margin:6px 0}
+#app .guide11 button,#app .tip11 button{background:#17493a;color:white;padding:8px 12px;border-radius:12px;min-height:44px}
+#app [data-hide11],#app .guide11 button:first-child{float:right;margin-left:6px;min-width:44px}
+#app .focus11{outline:3px solid #169759!important;outline-offset:-3px;box-shadow:0 0 0 3px #bef762!important}
+#app :has(>.compact11){display:block}
+#app details.compact11{border-radius:11px;background:white;margin:4px 0;overflow:hidden;padding:0;color:#153e32;border:1px solid #dbe5dc}
+#app .compact11>summary{display:grid;grid-template-columns:32px 1fr auto minmax(46px,20%) 9px;align-items:center;gap:5px;cursor:pointer;padding:9px;min-height:49px;font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.compact11>summary::-webkit-details-marker{display:none}
+.compact11>summary:after{content:"⌄"}.compact11[open]>summary:after{transform:rotate(180deg)}
+#app .compact11>summary small{color:#136549;font-weight:bold}
+#app .compact11>summary strong{text-align:right;font-size:12px}
+#app .sheet11{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,660px);max-width:100%;max-height:85dvh;border:0;border-radius:22px 22px 0 0;padding:0 14px calc(22px + env(safe-area-inset-bottom));background:#122434;color:white;overscroll-behavior:contain}
+.sheet11::backdrop{background:#041711a8;backdrop-filter:blur(4px)}
+body:has(.sheet11[open]){overflow:hidden}
+#app .sheet11>header{display:flex;align-items:center;justify-content:space-between;background:inherit;padding:12px 0;position:sticky;top:0;z-index:5}
+#app #settings11{background:#f4f7f2;color:#123e31;color-scheme:light}
+#app #settings11 p{font-size:14px;color:#425e54}
+#app #settings11 :is(h3,summary){color:#123e31;font-weight:700;margin:14px 0;cursor:pointer}
+#app #settings11 .toggle11{display:flex;justify-content:space-between;width:100%;align-items:center;margin-bottom:5px;text-align:left}
+#app #settings11 .toggle11[aria-pressed=true] b{color:#12542d;background:#c9fa78;border-radius:12px;padding:4px 10px}
+#app .week11 button{display:block;text-align:left;width:100%;margin-bottom:5px}
+@media(max-width:480px){#app .styles11 button,#app .assist11 button{font-size:12px;padding:6px}#app .metrics11{grid-template-columns:repeat(3,1fr)}}
+
+#app .view6 .compactRC{position:static;float:none;overflow:visible;margin:6px 0}
+#app .view6 .compactRC button{position:static;min-height:44px}
+#app .view6 .compactRC+.page-title .section6{margin-bottom:5px}
+#app .guide11 small,#app .legend11{font:650 12px/1.35 system-ui;color:#396552}
+#app .talk11{width:100%;background:#eef6eb;color:#174536;border-radius:12px;padding:12px}
+#app .talk11 summary{font-weight:bold;cursor:pointer}
+#app .talk11 .staff82{margin-top:8px;background:white;color:#174536}
+#app .talk11 .staff82 :is(h2,p,span,small){color:#174536}
+#app .results11{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#app .results11 button{flex:auto;min-height:44px}
+#app .guide11:after{content:"";display:block;clear:both}

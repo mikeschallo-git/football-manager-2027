@@ -1879,6 +1879,10 @@
     return Array.isArray(f.stat)&&f.stat.length===2&&f.stat.every(a=>a&&["ok","passes","ball","shots","xg"].every(k=>Number.isFinite(a[k])))&&Array.isArray(f.names)&&clip(f.last)&&Array.isArray(f.clips)&&f.clips.length<=90&&f.clips.every(clip);
   }
   function validPlus(x){
+    const c=x.options11;
+    if(c!==undefined&&(!c||!["relax","classic","full","legacy"].includes(c.style)||typeof c.tips!=="boolean"||
+      ![c.cards,c.tiles,c.hidden,c.duties,c.log,c.done??[]].every(a=>Array.isArray(a)&&a.length<=50&&a.every(v=>Number.isInteger(v)||typeof v==="string"&&v.length<5000))||
+      c.key!==undefined&&(typeof c.key!=="string"||!Array.isArray(c.done))||!c.duties.every(k=>Object.hasOwn(duties11,k))))return false;
     if(x.chats!==undefined&&(!Array.isArray(x.chats)||x.chats.length>240||!x.chats.every(m=>m&&typeof m.id==="string"&&typeof m.text==="string"&&m.text.length<=500&&typeof m.mine==="boolean"&&typeof m.read==="boolean"&&[m.club,m.season,m.round].every(Number.isInteger))))return false;
     if(!validFilm(x.replay)||!x.coach||!Object.values(x.coach).every(c=>c&&TACTICS.includes(c.tactic))||![0,1,2,3].includes(x.challenge))return false;
     if(x.offer&&(!Number.isSafeInteger(x.offer.price)||x.offer.price<0||![1,2,3,4].includes(x.offer.term)))return false;
@@ -2024,6 +2028,80 @@
     }
   }
 
-  const engine={chatLine,configure,plus,proposal,invest,field,personality,influence,hierarchy,STRATEGIES,useStrategy,referee,analysis85,off85,sent85,PLAN,TALKS,SPEECH,changePlan,tacticalEffect,motivate,teamTalk,liveFormation,MENTORS,mentorLevel,chooseMentor,mentorSession,mentorReady,STAFF,staffLevel,staffData,hireStaff,fireStaff,scoutDuration,scoutCost,academyUpgrade,promoteYouth,releaseYouth,setYouthFocus,pendingTrophy,dismissTrophy,createDatabase,validDatabase,applyDatabase,stageCup,pendingCupGame,liveGame,cupLabel,INBOX_CATEGORIES,unreadCount,readMessage,readAllMessages,checkInboxWarnings,ROLE_DEFS,ROLE_CODES,primaryRole,positionFamiliarity,roleStrength,roleOptions,startRetraining,cancelRetraining,changePrimaryRole,assignedSlots,DIFFICULTIES,setDifficulty,difficultyOf,clubCosts,transferQuote,renewalWage,marketPlayers,matchPlan,matchRates,SUMMER_WEEKS,summerPlan,advanceSummer,Manager:M,officeData,partners,roles,instructions,clubAction,attendance,kickOff,sub,liveStep,confirmLineup,preparation,matchOdds,forecast,careerClock,jobMax,jobRequirement,boardGoal,eligibleJobs,boardStatus,talkBoard,applyJob,declineJob,acceptJob,NATIONS,NATIONAL_REP,countryOf,nationalCandidates,nationalReady,appointNational,resignNational,setNationalFormation,selectNationalPlayer,nationalRefresh,LEAGUES,get DOMESTIC(){return DOMESTIC},CUP_RULES,initialDivision,leagueName,divisionGames,cupMatches,ownCupMatches,seasonSummary,ATTRIBUTES,FIELD_ATTRS,GK_ATTRS,attributeKeys,attrsOf,weightedRating,talent,isAvailable,availability,regularSquad,findPlayer,ensureCoverage,refreshLineup,injure,recordCard,SCOUT_COST,SCOUT_DAYS,SCOUT_SLOTS,scoutReport,scoutJob,startScout,cancelScout,toggleWatch,TRAINING_FOCI,INTENSITIES,CAMPS,setTrainingPlan,setPlayerTraining,runCamp,formationParts,formationLimits,formationRows,fitLineup,setFormation,lineupStats,comparePlayers,upgrade,value,wage,payroll,trade,renew,canSell,CLUBS,FORMATIONS,POSITIONS,TACTICS,newGame,schedule,standings,autoLineup,selectPlayer,validateLineup,train,playRound,nextSeason,nextGame,isSave};
+  // RC10 · Aufgaben werden nur auf ausdrücklichen Aufruf und einmal pro Ligawoche ausgeführt.
+  const duties11={
+    individual:"Einzelpläne nach Fitness",training:"Teamtraining",lineup:"Startelf aufstellen",
+    morale:"Mannschaft motivieren",press:"Presse übernehmen",tactics:"Matchplan nach Gegneranalyse",
+    finance:"Ticketpreis an Fanlaune anpassen",youth:"Nachwuchs beobachten",
+    scout:"Scouting beauftragen",contracts:"Stammverträge verlängern",transfer:"Transferziele vorschlagen"
+  };
+  function settings11(style="classic"){
+    const presets={relax:["training","lineup","individual","morale","press","finance","youth","tactics","transfer"],classic:["individual"],full:[],legacy:[]};
+    return {style,duties:presets[style].slice(),cards:[],tiles:["table","budget","trust"],tips:true,hidden:[],log:[]};
+  }
+  function delegate11(s){
+    if(s.live||s.summer||s.pendingCup||s.round>=34)throw Error("Nur vor dem Ligaspiel möglich.");
+    const x=plus(s),cfg=x.options11??=settings11("legacy"),key=[s.clubId,s.season,s.round].join("/");
+    if(cfg.key!==key){cfg.key=key;cfg.done=[];cfg.log=[];cfg.target=""}
+    const t=s.teams[s.clubId],office=officeData(s),ps=regularSquad(t),level=staffLevel(s,"coach");
+    const run=(id,fn)=>{
+      if(!cfg.duties.includes(id)||cfg.done.includes(id))return;
+      try{const msg=fn();cfg.done.push(id);if(msg)cfg.log.push(msg)}
+      catch(err){cfg.log.push(duties11[id]+" · "+err.message)}
+    };
+    run("individual",()=>{
+      if(s.trained)return;
+      for(const p of ps)setPlayerTraining(s,p.id,p.fitness<78?"regeneration":p.pos==="TW"?"torwart":p.pos==="ST"?"abschluss":p.pos==="ABW"?"zweikampf":"passspiel");
+      return "Einzelpläne für "+ps.length+" Spieler gesetzt.";
+    });
+    run("training",()=>{
+      if(s.trained)return;
+      const tired=avg(ps.filter(p=>s.lineup.includes(p.id)).map(p=>p.fitness))<79+level;
+      const focus=tired?"regeneration":"balanced";
+      setTrainingPlan(s,focus,tired?"light":"normal");
+      const prev=s.lineup.slice();train(s);
+      return "Training · "+TRAINING_FOCI[focus]+". "+changes11(s,prev);
+    });
+    run("lineup",()=>{
+      if(preparation(s).checked)return;
+      const prev=s.lineup.slice();ensureCoverage(s,t,s.formation,true);
+      s.lineup=fitLineup(t.squad,s.formation,[],.12+.09*level);
+      confirmLineup(s);
+      return "Startelf bestätigt. "+changes11(s,prev);
+    });
+    run("morale",()=>!s.coach.speech&&teamTalk(s,avg(ps.map(p=>p.morale))<68?"calm":"trust"));
+    run("press",()=>{if(!office.press){clubAction(s,"press",office.fans<55?"fans":"calm");return "Pressegespräch geführt."}});
+    run("finance",()=>{const price=[0,39,30,22][t.division]-(office.fans<55?6:2);clubAction(s,"price",price);return "Tickets · "+price+" €"});
+    run("tactics",()=>{const a=analysis85(s);if(a){useStrategy(s,a.advice[0]);return "Matchplan · "+STRATEGIES[a.advice[0]][0]}});
+    run("youth",()=>{
+      const q=staffData(s).youth.filter(p=>p.age>=16).sort((a,b)=>b.rating-a.rating)[0];
+      return q?"Nachwuchs · "+q.name+" für den Profikader prüfen.":"Keine neuen Kandidaten ab 16 Jahren.";
+    });
+    run("contracts",()=>{
+      const q=ps.filter(p=>s.lineup.includes(p.id)&&p.until===s.season&&p.age<33&&renewalWage(s,p)<=1.15*p.wage).sort((a,b)=>b.rating-a.rating)[0];
+      if(!q||t.budget<=0)return "Keine passende Verlängerung.";
+      renew(s,q.id);return q.name+" verlängert bis Saison "+q.until+" · "+q.wage+" €/Spieltag.";
+    });
+    let targets;
+    const search=()=>targets??=marketPlayers(s,{sort:"potential-desc",affordable:true,maxAge:24,fitOnly:true});
+    run("scout",()=>{
+      const q=search().find(({p})=>!scoutJob(s,p.id)&&!scoutReport(s,p.id));
+      if(!q||t.budget<10*scoutCost(s)||s.scouting.jobs.length>=SCOUT_SLOTS)return "Kein freier oder finanzierbarer Scoutingauftrag.";
+      startScout(s,q.p.id);return "Scouting · "+q.p.name+" für "+scoutCost(s)+" €.";
+    });
+    run("transfer",()=>{
+      const q=search()[0];cfg.target=q?.p.id||"";
+      return q?"Transferempfehlung · "+q.p.name+" · Potenzial "+q.p.potential:"Kein bezahlbares Talent gefunden.";
+    });
+    cfg.log=cfg.log.slice(-14);return cfg.log;
+  }
+  function changes11(s,prev){
+    const t=s.teams[s.clubId],names=ids=>ids.map(id=>t.squad.find(p=>p.id===id)?.name).filter(Boolean).join(", ");
+    const off=names(prev.filter(id=>!s.lineup.includes(id))),on=names(s.lineup.filter(id=>!prev.includes(id)));
+    return off||on?"Raus · "+(off||"–")+" / Rein · "+(on||"–")+".":"";
+  }
+
+
+  const engine={duties11,settings11,delegate11,changes11,chatLine,configure,plus,proposal,invest,field,personality,influence,hierarchy,STRATEGIES,useStrategy,referee,analysis85,off85,sent85,PLAN,TALKS,SPEECH,changePlan,tacticalEffect,motivate,teamTalk,liveFormation,MENTORS,mentorLevel,chooseMentor,mentorSession,mentorReady,STAFF,staffLevel,staffData,hireStaff,fireStaff,scoutDuration,scoutCost,academyUpgrade,promoteYouth,releaseYouth,setYouthFocus,pendingTrophy,dismissTrophy,createDatabase,validDatabase,applyDatabase,stageCup,pendingCupGame,liveGame,cupLabel,INBOX_CATEGORIES,unreadCount,readMessage,readAllMessages,checkInboxWarnings,ROLE_DEFS,ROLE_CODES,primaryRole,positionFamiliarity,roleStrength,roleOptions,startRetraining,cancelRetraining,changePrimaryRole,assignedSlots,DIFFICULTIES,setDifficulty,difficultyOf,clubCosts,transferQuote,renewalWage,marketPlayers,matchPlan,matchRates,SUMMER_WEEKS,summerPlan,advanceSummer,Manager:M,officeData,partners,roles,instructions,clubAction,attendance,kickOff,sub,liveStep,confirmLineup,preparation,matchOdds,forecast,careerClock,jobMax,jobRequirement,boardGoal,eligibleJobs,boardStatus,talkBoard,applyJob,declineJob,acceptJob,NATIONS,NATIONAL_REP,countryOf,nationalCandidates,nationalReady,appointNational,resignNational,setNationalFormation,selectNationalPlayer,nationalRefresh,LEAGUES,get DOMESTIC(){return DOMESTIC},CUP_RULES,initialDivision,leagueName,divisionGames,cupMatches,ownCupMatches,seasonSummary,ATTRIBUTES,FIELD_ATTRS,GK_ATTRS,attributeKeys,attrsOf,weightedRating,talent,isAvailable,availability,regularSquad,findPlayer,ensureCoverage,refreshLineup,injure,recordCard,SCOUT_COST,SCOUT_DAYS,SCOUT_SLOTS,scoutReport,scoutJob,startScout,cancelScout,toggleWatch,TRAINING_FOCI,INTENSITIES,CAMPS,setTrainingPlan,setPlayerTraining,runCamp,formationParts,formationLimits,formationRows,fitLineup,setFormation,lineupStats,comparePlayers,upgrade,value,wage,payroll,trade,renew,canSell,CLUBS,FORMATIONS,POSITIONS,TACTICS,newGame,schedule,standings,autoLineup,selectPlayer,validateLineup,train,playRound,nextSeason,nextGame,isSave};
   if(typeof module!=="undefined"&&module.exports)module.exports=engine;else root.Engine=engine;
 })(typeof globalThis!=="undefined"?globalThis:this);

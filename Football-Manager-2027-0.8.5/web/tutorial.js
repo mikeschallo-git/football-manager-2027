@@ -6,15 +6,17 @@ const chapters=[
  ["Tutorial","Die Frage erscheint nur nach dem Start einer neuen Karriere. Über das Fragezeichen und das Hauptmenü öffnest du die Spielhilfe jederzeit."],
  ["Verein wählen","Im Hauptmenü auf Neue Karriere tippen. Wähle eine Liga, deinen Verein und den Schwierigkeitsgrad. Schwierigkeitsgrad und Startkader bestimmen, wie anspruchsvoll der Einstieg wird."],
  ["Optional eigene Daten","Wenn du ein Datenpaket hast, importiere es zuerst im Datenbank-Editor und aktiviere es bei der Vereinswahl. Es gilt für die neue Karriere; laufende Karrieren bleiben unverändert."],
- ["Erste Woche","Öffne Übersicht, prüfe Startelf und Taktik, bestätige die elf einsatzbereiten Spieler und führe das Mannschaftstraining durch. Erst danach lohnt sich der erste Spieltag."],
- ["Orientierung","Auf dem Smartphone findest du unter Mehr alle Bereiche. Suche dort zum Beispiel nach Jugendakademie oder Gehalt. Auf dem PC nutzt du die Seitenleiste. Das Vereinswappen oben führt zum Hauptmenü. Die Spielhilfe lässt sich über ? erneut öffnen."]
+ ["Erste Woche","Öffne Heute. Trainiere zuerst, bestätige danach die Startelf und spiele deine erste Partie. Unter Anpassen kannst du die Einführung erneut starten."],
+ ["Orientierung","Auf dem Smartphone findest du die fünf Bereiche Heute, Team, Spieltag, Transfers und Mehr. Suche dort zum Beispiel nach Jugendakademie oder Gehalt. Auf dem PC nutzt du die Seitenleiste. Das Vereinswappen oben führt zum Hauptmenü. Die Spielhilfe lässt sich über ? erneut öffnen."]
  ],tip:"Eine neue Karriere ersetzt den aktiven Spielstand erst nach Bestätigung. Exportiere ihn vorher, wenn du ihn behalten möchtest."},
- {id:"dashboard",group:"Spieltag",title:"Übersicht & Spielvorbereitung",desc:"Die zwei wichtigsten Aufgaben vor jedem Ligaspiel.",steps:[
+ {id:"dashboard",group:"Spieltag",title:"Heute & Spielvorbereitung",desc:"Die zwei wichtigsten Aufgaben vor jedem Ligaspiel.",steps:[
+ ["Spielstil","Unter Heute → Anpassen wählst du Entspannt, Klassisch oder Intensiv. Das ändert die Voreinstellungen für Aufgaben und Ansichten. Die Spielschwierigkeit bleibt gleich."],
+ ["Aufgaben abgeben","Mit Team beauftragen arbeitet dein Stab die ausgewählten Aufgaben einmal pro Ligawoche ab. Entspannt umfasst Training und Startelf. Klassisch unterstützt bei Einzelplänen. Intensiv lässt dir alle Entscheidungen. Lies danach den Bericht. Scouting und Vertragsverlängerungen wählst du separat aus."],
+ ["Training","Wähle passende Inhalte und Intensität im Trainingsbereich. Über Einzeltraining findest du Spieler per Namenssuche. Über Trainieren in der Heute wird die Einheit ausgeführt."],
  ["Aufstellung","Prüfe Formation, Ausfälle, Fitness und die elf Starter. Die Schaltfläche Bestätigen schließt die Aufstellungsprüfung ab."],
- ["Training","Wähle passende Inhalte und Intensität im Trainingsbereich. Über Einzeltraining findest du Spieler per Namenssuche. Über Trainieren in der Übersicht wird die Einheit ausgeführt."],
  ["Siegchance","Die Vorbereitungskarte zeigt 0/2 bis 2/2. Wenn du weder die Startelf bestätigst noch trainierst, liegt die Siegchance höchstens bei 30 %. Die Anzeige ist eine Prognose, kein garantiertes Ergebnis."],
  ["Spiel starten","Simulieren liefert das Ergebnis direkt. Live-Spiel ist bei gültiger Startelf verfügbar, sobald du die Aufstellung bestätigt oder trainiert hast. Beide Vorbereitungsschritte sind dennoch empfehlenswert. Beide Wege führen die Karriere weiter."]
- ],tip:"Vor jedem Spieltag: Startelf prüfen → trainieren → Gegner ansehen → spielen."},
+ ],tip:"Vor jedem Spieltag: trainieren → Startelf prüfen → Gegner ansehen → spielen."},
  {id:"squad",group:"Mannschaft",title:"Kader & Spielerakten",desc:"Position, Stärke, Potenzial, Fitness und Moral verstehen.",steps:[
  ["Kader lesen","Suche nach Namen oder Position. Die vier Balken zeigen aktuelle Stärke, Potenzial, Fitness und Moral. Tippe auf den Stern, um einen Favoriten zu markieren. Unter Auswahl findest du auch Startelf, Reserve, Ausfälle und auslaufende Verträge."],
  ["Verfügbarkeit","Verletzte und gesperrte Spieler können nicht regulär eingesetzt werden. Hohe Fitness hilft im Spiel; Moral und Vertrauen zeigen, wie zufrieden ein Spieler ist."],
@@ -35,6 +37,7 @@ const chapters=[
  ["Nachwuchs und Umschulung","Junge Spieler entwickeln sich schneller. Laufende Positionsumschulungen kommen durch Mannschaftstraining voran, solange der Spieler nicht verletzt ist."]
  ],tip:"Wenn Fitness und Verletzungen zum Problem werden, gönne der Mannschaft Erholung statt jede Woche maximale Belastung."},
  {id:"live",group:"Spieltag",title:"Live-Spiel & 2D-Match",desc:"Das Spiel beobachten und gezielt eingreifen.",steps:[
+ ["Schnellmenü","Wechsel, Taktik, Motivation und Statistik pausieren die Partie. Unter Motivation kannst du bei Minute 45 die Mannschaft ansprechen. Mit Zum Platz kehrst du zurück."],
  ["Zeit steuern","Mit Weiter/Pause steuerst du die laufende Simulation. +5 Min. spielt einen Abschnitt, Bis Abpfiff berechnet den Rest."],
  ["Spiel lesen","Beachte Spielstand, Chancen, Fitness, Karten und Ereignisse im Live-Ticker. xG (Expected Goals) bewertet die Qualität der Abschlüsse im Spielmodell, nicht die tatsächlichen Tore."],
  ["Reagieren","Ändere Ausrichtung, Formation oder Matchplan. Nutze das Positionsbrett und die Regeln für Führung/Rückstand. Beobachte danach, wie sich das Spiel entwickelt."],
@@ -43,7 +46,7 @@ const chapters=[
  ],tip:"Wenn du im Spiel Hilfe öffnest, bleibt die Partie pausiert. Starte sie danach bewusst mit Weiter."},
  {id:"competitions",group:"Spieltag",title:"Liga, Pokale & Kalender",desc:"Tabellen, Wettbewerbe und Spieltermine.",steps:[
  ["Liga","Die Tabelle zeigt Spiele, Siege, Unentschieden, Niederlagen, Tore, Differenz und Punkte. Sieg = drei Punkte, Unentschieden = ein Punkt. Markierungen zeigen Auf- und Abstiegsbereiche."],
- ["Spielplan","Blättere nach Spieltagen oder nutze den Kalender unter Zentrale. Die Spieltagsübersicht hebt dein Ergebnis hervor. Tippe auf eine Begegnung, um Torschützen, Karten, Verletzungen und (bei 2D-Live-Spielen) Spielstatistiken zu öffnen. Ältere Spiele zeigen nur tatsächlich gespeicherte Daten."],
+ ["Spielplan","Blättere nach Spieltagen oder nutze den Wochenplan unter Ergebnisse. Die Spieltagsübersicht hebt dein Ergebnis hervor. Tippe auf eine Begegnung, um Torschützen, Karten, Verletzungen und (bei 2D-Live-Spielen) Spielstatistiken zu öffnen. Ältere Spiele zeigen nur tatsächlich gespeicherte Daten."],
  ["Pokale","Unter Pokale findest du Teilnehmer, Runden und Ergebnisse. Wenn nach dem Ligaspiel ein Pokalspiel ansteht, entscheide dort zwischen Live-Spiel und Schnellberechnung."],
  ["56-Vereine-Modus","Die 20er-Liga hat zusätzliche Partien. Diese werden in den Wochen 4, 12, 21 und 29 automatisch berechnet. Die Spielwochenanzeige bleibt bei 34."]
  ],tip:"Kontrolliere sowohl die Liga als auch Pokale, besonders vor wichtigen Partien."},
@@ -58,23 +61,23 @@ const chapters=[
  ["Beobachten","Öffne Scouting oder eine Spielerakte. Setze interessante Spieler auf die Beobachtungsliste."],
  ["Auftrag erteilen","Beauftrage einen Scout. Der Auftrag kostet Vereinsbudget und benötigt Spieltage oder Vorbereitungswochen; es stehen nur begrenzte Plätze zur Verfügung."],
  ["Bericht lesen","Mit einem Bericht erhältst du detailliertere Informationen über Fähigkeiten und Entwicklung. Vergleiche Kandidaten danach im Transfermarkt."],
- ["International","Die Karte in Zentrale → Scouting zeigt die internationalen Gastvereine. Wähle einen Verein, um Spieler und mögliche Kandidaten zu sehen."]
+ ["International","Die Karte in Scouting → Regionen zeigt die internationalen Gastvereine. Wähle einen Verein, um Spieler und mögliche Kandidaten zu sehen."]
  ],tip:"Scoute besonders junge Spieler, bevor du größere Ablösen investierst."},
- {id:"hub",group:"Vereinsalltag",title:"Zentrale, Suche & Nachrichten",desc:"Alles Wichtige für deinen Manager-Alltag.",steps:[
- ["Zentrale","Öffne Zentrale aus der Übersicht oder über Mehr. Die Reiter sind Heute, Kalender, Messenger, FanZone, Suche, Scouting, Trainer, Finanzen, Saison und Speicher."],
- ["Heute","Sieh Gegneranalyse, Form, Favoriten und Schlagzeilen. Die Gegnerempfehlung lässt sich in den Matchplan übernehmen."],
+ {id:"hub",group:"Vereinsalltag",title:"Heute, Suche & Nachrichten",desc:"Alles Wichtige für deinen Manager-Alltag.",steps:[
+ ["Heute anpassen","Tippe unter Heute auf Anpassen und öffne Heute anpassen. Wähle selbst, ob du zum Beispiel deine Form oder dein Privatkonto sehen möchtest."],
+ ["Listen","Unter Team, Transfers und Scouting wechselst du zwischen Liste und Karten. Tippe auf eine Zeile, um die Details zu sehen. Favoriten findest du unter Team → Auswahl."],
  ["Suche","Suche Spieler, Vereine über ihre Kader oder Menüpunkte. Tippe auf Treffer, um zum passenden Bereich zu gelangen."],
- ["Glocke","Die Nachrichten informieren über Vereine, Kader, Transfers und private Ereignisse. Tippe auf eine Meldung, um sie zu lesen oder den passenden Bereich zu öffnen."]
- ],tip:"Die Zentrale ergänzt die klassischen Fachbereiche. Du musst nicht für jede Kleinigkeit durch alle Menüs gehen."},
+ ["Glocke","Die Zahl zeigt dringende Meldungen. Medizinische Rückmeldungen sind nach Spieltag gruppiert. Über Alle Nachrichten findest du auch ältere Einträge." ]
+ ],tip:"Unter Anpassen kannst du die Tipps der ersten Saison ausschalten."},
  {id:"kabine",group:"Vereinsalltag",title:"Kabine, Moral & Führung",desc:"Mit Spielern sprechen und Vertrauen aufbauen.",steps:[
- ["Gespräche","In Mehr → Messenger kannst du gezielt Spieler ansprechen. Achte auf die Fitness und entscheide zwischen Erholung und Zuspruch. Nach der Ligapartie erfährst du im Chat, wie der Spieler auf eine Einsatzzusage reagiert."],
+ ["Gespräche","Öffne Mehr → Messenger, wähle einen Spieler und tippe auf Einzelgespräch führen. Achte auf die Fitness und entscheide zwischen Erholung und Zuspruch. Nach der Ligapartie erfährst du im Chat, wie der Spieler auf eine Einsatzzusage reagiert."],
  ["Führungsspieler","Unter Mannschaft findest du die Kabinenhierarchie. Der Kapitän und Führungsspieler können die Stimmung anderer Spieler beeinflussen. Lege den Kapitän unter Taktik fest."],
  ["Einsatzversprechen","Du kannst bis zu drei Einsätze zusagen. Halte Versprechen ein; unerfüllte Zusagen können Vertrauen kosten."]
  ],tip:"Versprich nur einen Einsatz, den du auch wirklich einplanen kannst."},
  {id:"fans",group:"Vereinsalltag",title:"Fans, Presse & FanZone",desc:"Die Stimmung rund um den Verein beeinflussen.",steps:[
  ["Fans","Unter Fans & Presse siehst du Zustimmung, Rivalität und kommende Derbys. Gute Stimmung hilft bei Zuschauerzahlen und Fanshop-Umsätzen."],
  ["Presse","Wähle eine Aussage zum nächsten Ligaspiel. Ein Siegversprechen ist riskant, wenn du es nicht einlöst."],
- ["FanZone","Zentrale → FanZone bündelt Nachrichten und Fanreaktionen. Fantage können Zustimmung verbessern, kosten aber Vereinsbudget."],
+ ["FanZone","Fans & Presse → Fanbeiträge bündelt Nachrichten und Fanreaktionen. Fantage können Zustimmung verbessern, kosten aber Vereinsbudget."],
  ["Derbys","Rivalität verstärkt die Reaktion auf Ergebnisse. Achte besonders auf Form und Vorbereitung vor einem Derby."]
  ],tip:"Setze eher realistische Erwartungen als ständig große Versprechen."},
  {id:"business",group:"Verein & Karriere",title:"Stadion, Sponsoren & Vereinsgeld",desc:"Vereinsbudget und laufende Kosten im Blick behalten.",steps:[
@@ -91,23 +94,23 @@ const chapters=[
  {id:"career",group:"Verein & Karriere",title:"Trainerkarriere, Vorstand & XP",desc:"Vom ersten Trainerjob zur langfristigen Karriere.",steps:[
  ["Vorstand","Unter Karriere siehst du Saisonziele, Vertrauen des Vorstands und deine bisherigen Leistungen. Ergebnisse und Erwartungen beeinflussen die Bewertung."],
  ["Trainerangebote","Prüfe offene Stellen und Angebote, Bedingungen sowie Vereinsziele. Bewirb dich oder entscheide bewusst über einen Wechsel."],
- ["Trainerentwicklung","In Zentrale → Trainer kannst du für jeweils 100 XP Taktik, Empathie oder Verhandlung um eine Stufe verbessern (maximal fünf Stufen pro Fähigkeit). Mentoring findest du unter Karriere."],
+ ["Trainerentwicklung","In Karriere → Fähigkeiten kannst du für jeweils 100 XP Taktik, Empathie oder Verhandlung um eine Stufe verbessern (maximal fünf Stufen pro Fähigkeit). Mentoring findest du unter Karriere."],
  ["Challenge","Wähle vor dem ersten Spieltag eine Saisonaufgabe. Erfüllte Challenges bringen zusätzliche XP."]
  ],tip:"Ein Wechsel ist eine Karriereentscheidung. Prüfe zuerst, ob der neue Verein zu deinen Zielen passt."},
  {id:"private",group:"Verein & Karriere",title:"Privatleben, Vertrag & Finanzen",desc:"Das Leben neben dem Spielfeld – ohne Spoiler.",steps:[
  ["Privatkonto","Unter Privatleben → Konto kannst du die letzten 36 Buchungen nach Eingängen oder Ausgaben filtern. Tippe auf Depot für deine Anlagen oder auf Gehalt für den Vertrag. Du kannst dein Gehalt verhandeln; ein Angebot gilt erst nach Annahme."],
  ["Besitz","Käufe und Verkäufe wirken sich auf dein Privatkonto aus. Neue Möglichkeiten werden nach und nach entdeckt. Die Spielhilfe verrät bewusst keine späteren Freischaltungen."],
  ["Beziehung und Familie","Plane gemeinsame Zeit ein. Die verfügbaren Zeitpunkte pro Spieltag sind begrenzt, und deine Entscheidungen wirken sich auf die Beziehung aus."],
- ["Depot","Zentrale → Finanzen enthält Anlagen mit schwankenden Kursen und regelmäßigen Ausschüttungen. Gewinne sind nicht garantiert; investiere bewusst."]
+ ["Depot","Privatleben → Depot enthält Anlagen mit schwankenden Kursen und regelmäßigen Ausschüttungen. Gewinne sind nicht garantiert; investiere bewusst."]
  ],tip:"Halte persönliche Ausgaben und sportliche Entscheidungen getrennt. Es gibt keinen Zwang, jeden neuen Gegenstand sofort zu kaufen."},
  {id:"summer",group:"Verein & Karriere",title:"Saisonende & Sommerpause",desc:"Verträge, Vorbereitung und die neue Spielzeit.",steps:[
- ["Saisonabschluss","Nach der letzten Runde zeigt das Spiel den Saisonabschluss. Unter Zentrale → Saison findest du Rückblicke, Titel, Torjäger sowie die Chronik, soweit bereits erspielt."],
+ ["Saisonabschluss","Nach der letzten Runde zeigt das Spiel den Saisonabschluss. Unter Heute → Saisonarchiv findest du Rückblicke, Titel, Torjäger sowie die Chronik, soweit bereits erspielt."],
  ["Verträge zuerst","Prüfe auslaufende Verträge und erwartete Karriereenden, bevor du die Vorbereitung beginnst. Ohne Verlängerung können wichtige Spieler den Kader verlassen."],
  ["Drei Wochen","In der Sommerpause stehen drei Vorbereitungswochen für Training, Transfers und Scoutaufträge bereit. Ein Trainingslager ist optional einmal pro Saison buchbar."],
  ["Saisonstart","Überprüfe Kaderbreite, Finanzen, Fitness, Formation und Startelf. Beende die letzte Vorbereitungswoche, wenn dein Team bereit ist."]
  ],tip:"Die Sommerpause ist der beste Zeitpunkt für langfristige Umstellungen, nicht für hektische Einzelkäufe."},
  {id:"save",group:"Daten & Offline",title:"Spielstände & Offline-Modus",desc:"Sicher speichern, exportieren und im Flugmodus spielen.",steps:[
- ["Automatisch","Die aktive Karriere wird nach Spielentscheidungen lokal gespeichert. Im Hauptmenü unter Spielstände oder Zentrale → Speicher findest du drei manuelle Plätze und zwei wechselnde Wochenkopien."],
+ ["Automatisch","Die aktive Karriere wird nach Spielentscheidungen lokal gespeichert. Im Hauptmenü unter Spielstände oder Verein & Speicher → Speicher findest du drei manuelle Plätze und zwei wechselnde Wochenkopien."],
  ["Export","Exportiere deinen aktiven Spielstand als JSON im Hauptmenü. Bewahre ihn privat in Dateien auf. Beim Importieren oder Laden wird die aktive Karriere nach Bestätigung ersetzt; sichere daher vorher den aktuellen Stand."],
  ["Offline","Öffne die App mit Internetverbindung, bis Offline bereit erscheint. Unter Verein → Offline-Dateien prüfen kannst du fehlende Dateien erneut laden. Teste vor der Reise auch einen Neustart im Flugmodus. Danach funktioniert das Spiel auch ohne Internet. Bei einem Update die bestehende App online schließen und erneut öffnen, bis die neue Version offline bereit ist."],
  ["Wichtig","Lösche weder Websitedaten noch das App-Symbol, um ein Update zu erzwingen. Lokale Spielstände können sonst verlorengehen. Im Hauptmenü unter Spielstände wechselst du zwischen Speicherbereich A und B. B enthält die früher separat gestartete 56er-Karriere. Jeder Browser speichert lokal."]
@@ -132,7 +135,7 @@ function render(id,q=""){
  const c=find(id),n=c?chapters.indexOf(c):-1;
  const header='<header class="help-head"><div><span class="help-kicker">FM 2027 · TRAINERHANDBUCH</span><h1>Spielhilfe</h1></div><button class="help-close" data-help="close" aria-label="Spielhilfe schließen">✕</button></header>';
  const intro='<section class="help-hero"><span>DEIN WEG ZUM ERFOLG</span><h2>Was möchtest du lernen?</h2><p>Unverbindliche Hilfe für Einsteiger und erfahrene Manager. Alle Kapitel sind auch offline verfügbar.</p><button class="help-primary" data-help="topic:start">Erste Karriere – los geht’s ›</button></section>';
- const detail=c?'<article class="help-detail"><button class="help-back" data-help="index">‹ Alle Kapitel</button><span class="help-kicker">'+esc(c.group)+' · '+(n+1)+' / '+chapters.length+'</span><h2>'+esc(c.title)+'</h2><p class="help-desc">'+esc(c.desc)+'</p><ol class="help-steps">'+c.steps.map(([title,desc])=>'<li><div><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p></div></li>').join("")+'</ol><aside class="help-tip"><strong>Trainer-Tipp</strong><p>'+esc(c.tip)+'</p></aside><nav class="help-pager" aria-label="Kapitel wechseln">'+(n>0?'<button data-help="topic:'+chapters[n-1].id+'">‹ Zurück</button>':'<button data-help="index">Alle Kapitel</button>')+(n<chapters.length-1?'<button class="help-primary" data-help="topic:'+chapters[n+1].id+'">Weiter ›</button>':'<button class="help-primary" data-help="index">Übersicht</button>')+'</nav></article>':intro+'<label class="help-search">Kapitel durchsuchen<input id="help-search" type="search" placeholder="z. B. Training, Transfers, speichern" value="'+esc(q)+'"></label><div id="help-results" aria-live="polite">'+indexes(q)+'</div>';
+ const detail=c?'<article class="help-detail"><button class="help-back" data-help="index">‹ Alle Kapitel</button><span class="help-kicker">'+esc(c.group)+' · '+(n+1)+' / '+chapters.length+'</span><h2>'+esc(c.title)+'</h2><p class="help-desc">'+esc(c.desc)+'</p><ol class="help-steps">'+c.steps.map(([title,desc])=>'<li><div><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p></div></li>').join("")+'</ol><aside class="help-tip"><strong>Trainer-Tipp</strong><p>'+esc(c.tip)+'</p></aside><nav class="help-pager" aria-label="Kapitel wechseln">'+(n>0?'<button data-help="topic:'+chapters[n-1].id+'">‹ Zurück</button>':'<button data-help="index">Alle Kapitel</button>')+(n<chapters.length-1?'<button class="help-primary" data-help="topic:'+chapters[n+1].id+'">Weiter ›</button>':'<button class="help-primary" data-help="index">Heute</button>')+'</nav></article>':intro+'<label class="help-search">Kapitel durchsuchen<input id="help-search" type="search" placeholder="z. B. Training, Transfers, speichern" value="'+esc(q)+'"></label><div id="help-results" aria-live="polite">'+indexes(q)+'</div>';
  return '<main class="help-screen" aria-label="Trainerhandbuch"><div class="help-wrap">'+header+detail+'<button class="help-return" data-help="close">Zurück zum Spiel</button><p class="help-footer">Die Spielhilfe ändert deinen Spielstand nicht.</p></div></main>';
 }
 window.FMHelp={render,indexes,find,chapters};
